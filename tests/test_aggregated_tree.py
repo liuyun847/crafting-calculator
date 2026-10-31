@@ -147,40 +147,6 @@ class TestCycles:
         calc.calculate_production_chain("甲", 1.0)
 
 
-class TestPathLimit:
-    """多配方物品不再把路径组合乘到几十万"""
-
-    def test_candidate_paths_capped(self, recipe_manager):
-        recipes = {}
-        # 5 个中间件，每个 4 条配方：全组合是 4^5 = 1024，上限设成 100 时应截断
-        for i in range(5):
-            for variant in range(4):
-                recipes[f"中间{i}-{variant}"] = {
-                    "device": "设备",
-                    "inputs": {f"矿{i}": {"amount": 1.0, "expression": "1"}},
-                    "outputs": {f"中间{i}": {"amount": 1.0, "expression": "1"}},
-                }
-        recipes["成品"] = {
-            "device": "设备",
-            "inputs": {
-                f"中间{i}": {"amount": 1.0, "expression": "1"} for i in range(5)
-            },
-            "outputs": {"成品": {"amount": 1.0, "expression": "1"}},
-        }
-        calc = _make_calculator(recipe_manager, recipes)
-        calc.max_route_candidates = 100
-
-        paths = calc.find_production_paths("成品")
-
-        assert 0 < len(paths) <= 100
-
-    def test_default_limit_keeps_normal_recipes_intact(self, calculator):
-        paths = calculator.find_production_paths("铁锭")
-
-        assert len(paths) >= 1
-        assert len(paths) <= calculator.max_route_candidates
-
-
 class TestAlternatives:
     """替代路径按物品名挂在树上"""
 

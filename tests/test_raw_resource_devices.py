@@ -273,8 +273,9 @@ class TestRawMaterialVsBasicMaterial:
         基础原料（无配方）不应计入设备统计
         """
         # 创建生产链，包含基础原料
-        path = raw_resource_calculator.find_production_paths("铁锭")[0]
-        root = raw_resource_calculator.build_crafting_tree("铁锭", 5.0, path)
+        root = raw_resource_calculator.build_aggregated_tree(
+            "铁锭", 5.0, raw_resource_calculator.first_recipe("铁锭")
+        )
 
         # 查找基础原料节点（煤炭，无配方）
         def find_basic_material_node(node):
@@ -300,8 +301,9 @@ class TestRawMaterialVsBasicMaterial:
 
         煤炭作为基础原料（无配方），不应出现在设备统计中
         """
-        path = raw_resource_calculator.find_production_paths("铁锭")[0]
-        root = raw_resource_calculator.build_crafting_tree("铁锭", 5.0, path)
+        root = raw_resource_calculator.build_aggregated_tree(
+            "铁锭", 5.0, raw_resource_calculator.first_recipe("铁锭")
+        )
 
         device_stats = raw_resource_calculator.get_device_stats(root)
 
@@ -321,14 +323,15 @@ class TestMixedScenarios:
         测试钢板生产链的完整设备统计
 
         在当前代码实现中，铁矿石作为无输入配方的产物，
-        在 find_production_paths 中被视为基础原料（无配方）
+        在建树时被视为基础原料（无配方）
         """
         trees = raw_resource_calculator.calculate_production_chain("钢板", 2.0)
 
         assert len(trees) > 0
 
-        path = raw_resource_calculator.find_production_paths("钢板")[0]
-        root = raw_resource_calculator.build_crafting_tree("钢板", 2.0, path)
+        root = raw_resource_calculator.build_aggregated_tree(
+            "钢板", 2.0, raw_resource_calculator.first_recipe("钢板")
+        )
 
         device_stats = raw_resource_calculator.get_device_stats(root)
 
@@ -351,8 +354,9 @@ class TestMixedScenarios:
         采集类空输入配方（采矿/抽水）默认不展开，所以铁矿石和煤炭都按外购原料统计；
         打开 auto_expand_source_recipes 之后，铁矿石会由「采矿」节点自产、不再是基础原料
         """
-        path = raw_resource_calculator.find_production_paths("钢板")[0]
-        root = raw_resource_calculator.build_crafting_tree("钢板", 2.0, path)
+        root = raw_resource_calculator.build_aggregated_tree(
+            "钢板", 2.0, raw_resource_calculator.first_recipe("钢板")
+        )
 
         raw_materials = raw_resource_calculator.get_raw_materials(root)
 
@@ -365,8 +369,9 @@ class TestMixedScenarios:
         # 打开采集配方展开后，铁矿石由采矿节点自产，不再算基础原料
         raw_resource_calculator.auto_expand_source_recipes = True
         raw_resource_calculator.clear_cache()
-        path = raw_resource_calculator.find_production_paths("钢板")[0]
-        root = raw_resource_calculator.build_crafting_tree("钢板", 2.0, path)
+        root = raw_resource_calculator.build_aggregated_tree(
+            "钢板", 2.0, raw_resource_calculator.first_recipe("钢板")
+        )
         expanded = raw_resource_calculator.get_raw_materials(root)
 
         assert "铁矿石" not in expanded

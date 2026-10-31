@@ -87,5 +87,5 @@ python tools/dsp_recon.py --write-fix out.yaml # 额外导出按秒修正后的�
 1. **游戏内实测**：`df-crystal-explosive-unit` / `antimatter-fuel-rod` / `deuteron-fuel-rod` 三条配方的批量口径只有游戏里能定。
 2. **网页数值对照**（可选）：现在对的是 FactorioLab 的**数据集** + 独立 LP 求解，不是它网页上显示的数字（它在前端算，没有 API）。要对网页数字得上浏览器自动化。
 3. **副产物替代**（引擎按「每个物品一条配方」展开，不拿别条配方的副产物顶需求）：`space-warper` 1/s 引擎 1103.8 台、LP 1078.3 台，差 2.4%。差异全在氢：引擎只让氢走等离子精炼（40 台油精炼厂），LP 用「质能存储」的副产氢顶掉（省 34 台）。其它设备逐个对得上，不是算术错误。
-4. ~~`universe-matrix` 无路径~~ **已修**（同日稍晚）：根因是 `max_path_length`（50）把「链路本身就超过 50 个配方」的组合路径全剪掉了（五条矩阵加起来 90 多个）。现在退回「每个物品取第一条配方」的贪心链，算出 49 个节点、703 台设备；LP 是 671 台，差 4.8%，与 `space-warper` 同因。
+4. ~~`universe-matrix` 无路径~~ **已修**（同日稍晚，两轮）：先加「贪心链」兜底，随后把整块路径枚举退役——建树只取目标物品的配方，替代路径从树上推导，`max_path_length` / `max_route_candidates` / 深度退避全删。现在 `universe-matrix` 8 ms 算出 49 个节点、703 台设备（LP 671 台，差 4.8%，与 `space-warper` 同因）。
 5. **选路最优**：主路径仍是「文件里第一条」，多配方物品靠 `alts`/`use-path` 手动切；要做全组合最优得把 LP 接进引擎（现在只在 `tools/dsp_recon.py` 里）。

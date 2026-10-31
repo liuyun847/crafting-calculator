@@ -38,9 +38,9 @@ def _build(recipe_manager, recipes, target, rate=1.0):
     """
     recipe_manager.recipes = recipes
     calc = CraftingCalculator(recipe_manager)
-    paths = calc.find_production_paths(target)
-    assert paths, f"{target} 没有可用路径"
-    root = calc.build_aggregated_tree(target, rate, paths[0][0])
+    recipe = calc.first_recipe(target)
+    assert recipe is not None, f"{target} 没有可用配方"
+    root = calc.build_aggregated_tree(target, rate, recipe)
     assert root is not None
     return calc, root
 

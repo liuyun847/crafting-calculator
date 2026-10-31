@@ -100,8 +100,8 @@ class TestEndToEndCalculation:
         assert tree_dict["amount"] == 1.0
 
         raw_materials = calculator.get_raw_materials(
-            calculator.build_crafting_tree(
-                "铁锭", 1.0, calculator.find_production_paths("铁锭")[0]
+            calculator.build_aggregated_tree(
+                "铁锭", 1.0, calculator.first_recipe("铁锭")
             )
         )
 
@@ -119,8 +119,8 @@ class TestEndToEndCalculation:
         assert tree_dict["item_name"] == "电路板"
 
         device_stats = calculator.get_device_stats(
-            calculator.build_crafting_tree(
-                "电路板", 1.0, calculator.find_production_paths("电路板")[0]
+            calculator.build_aggregated_tree(
+                "电路板", 1.0, calculator.first_recipe("电路板")
             )
         )
 

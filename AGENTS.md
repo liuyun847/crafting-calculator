@@ -28,7 +28,6 @@
 ├── application_controller.py # 应用程序控制器
 ├── calculator.py            # 核心计算引擎（CraftingCalculator）
 ├── crafting_node.py         # 合成树节点（CraftingNode）
-├── path_engine.py           # 路径对比引擎（PathComparisonEngine）
 ├── recipe_analyzer.py       # 配方分析（RecipeAnalyzer、RecipeType）
 ├── byproduct_pool.py        # 副产品池（ByproductPool）
 ├── expression_parser.py     # 表达式解析模块
@@ -53,7 +52,6 @@
 | `main.py` | 终端入口，创建 `TerminalIO` + `ApplicationController` |
 | `calculator.py` | 计算引擎主模块，`CraftingCalculator`（合成树构建、设备数计算、路径标记） |
 | `crafting_node.py` | 合成树节点 `CraftingNode`（支持主/替代路径标记） |
-| `path_engine.py` | 路径对比引擎 `PathComparisonEngine`（主路径选择、替代路径查找） |
 | `recipe_analyzer.py` | 配方分析 `RecipeAnalyzer` + `RecipeType`（净产出/净消耗/设备数/配方类型） |
 | `byproduct_pool.py` | 副产品池 `ByproductPool`（副产品收集、消耗、溢出检测） |
 | `expression_parser.py` | 解析数学表达式和时间单位（如 `15/min` → 个/秒） |
@@ -128,13 +126,12 @@ last_game: 配方文件名
 
 ### 多路径计算与路径对比
 - **合成树按「需求传播」建**（`build_aggregated_tree`，2026-10-26 照 AE2-VM `applyAggregation` 的思路改）：每个物品只建一个节点，设备数 = 累积需求 / 单台产出；配方图用「父配方 → 子物品」的边表达，同一中间件被多个上游共用时不重复计设备；多输出配方的多个产物节点共用一套机器，台数取各产物「需求 / 单台产出」的最大值并迭代到稳定（2026-10-31）
-- **主路径：** 取路径搜索的第一条，它的第一个配方决定目标物品用哪条产线（其余物品按配方文件里的第一条配方，采集类空输入配方不展开）
+- **主路径：** 目标物品用配方文件里的第一条配方（其余物品同样如此，采集类空输入配方不展开）
 - **节点编号 `#N`：** 前序遍历编号（根=1），与 `alts`/`use-path` 命令的节点编号一致
-- **节点标记 `[+N]`：** 该物品除当前配方外还有 N 条配方（`_alternatives_by_item`，按配方去重，与路径组合是否被截断无关）
+- **节点标记 `[+N]`：** 该物品除当前配方外还有 N 条配方（`_alternatives_by_item` 按配方去重，直接从树上按物品名推导）
 - **无状态路径切换：** `use-path` 把替代路径建成子树、接回原树对应节点后整条重算，显示整条产线设备数变化（不缓存中间树）
-- **路径枚举只为主路径服务**：候选路径最多 `max_route_candidates`（5000）条，顶层 `_combine_paths` 到量即停；更深的组合不再全量枚举
-- **组合被剪空时退回贪心链**（`_greedy_path`，2026-10-31）：单条路径长度受 `max_path_length`（50）限制，链路本身就比它长时所有组合都会被剪掉（DSP 的 `universe-matrix`：五条矩阵合计 90 多个配方），这时按「每个物品取配方文件里的第一条」拼一条链，建树只需要它的第一条配方
-- **深度退避：** 路径按深度上限 4→6→8→12→40 逐档尝试，超时（`calculate_timeout_seconds`）或爆内存就换下一档，最深的档跑不动就返回空
+- **不再枚举贯通路径**（2026-10-31 退役）：建树只需要「目标物品的配方 + 物品集合」，替代路径从树上推导，因此没有路径长度/条数上限，深链宽链一视同仁（`universe-matrix` 这类 90 多个配方的链不再被剪空）
+- **超时保护：** 单次计算受 `calculate_timeout_seconds`（30 秒）限制，超时或爆内存返回空结果
 
 ### 物料统计口径
 - **按物料平衡算**：外购量 = 所有配方块对该物品的需求之和 − 树中已有产能（催化剂按投入与产出同记，自然抵消）
@@ -213,14 +210,13 @@ python -m pytest tests/ -m integration                    # 只运行集成测�
 | config_manager.py | test_config_manager.py | 90% |
 | data_manager.py | test_data_manager.py | 98% |
 | calculator.py | test_crafting_calculator.py, test_integration.py, test_raw_resource_devices.py | 87% |
-| crafting_node.py | test_crafting_node.py, test_path_comparison_engine.py | 100% |
-| path_engine.py | test_path_comparison_engine.py | 98% |
+| crafting_node.py | test_crafting_node.py | 100% |
 | recipe_analyzer.py | test_special_recipe_detection.py, test_net_output_calculation.py, test_special_recipe_integration.py | 89% |
 | byproduct_pool.py | test_byproduct_pool.py, test_special_recipe_integration.py | 100% |
 | shared/utils/ | test_shared_utils.py 等 | 81% |
 | io_interface.py | test_io_interface.py | 84% |
 | application_controller.py | test_application_controller.py | 83%（无状态命令测试） |
-| **整体** | 465 个测试用例 | **95%** |
+| **整体** | 406 个测试用例 | **95%** |
 
 ### 测试 Fixtures
 
@@ -231,7 +227,6 @@ python -m pytest tests/ -m integration                    # 只运行集成测�
 - `recipe_manager`: 配方管理器实例
 - `config_manager`: 配置管理器实例
 - `calculator`: 合成计算器实例
-- `path_comparison_engine`: 路径对比引擎实例
 - `terminal_io`: 终端IO实例
 - `application_controller`: 应用控制器实例
 
@@ -254,7 +249,7 @@ markers = [
 ## 路径对比功能说明
 
 ### 主路径选择算法
-1. **主路径 = 路径搜索的第一条**（贯通整棵树的配方序列，前序遍历节点与之一一对应）
+1. **主路径 = 目标物品在配方文件里的第一条配方**（其余物品同理；树里每个物品一个节点，前序遍历与 `#N` 编号一一对应）
 2. **替代路径按配方区分**：同物品的其他配方挂在对应节点的 `[+N]` 上，同配方不算替代
 3. **比较口径**：`alts`/`use-path` 比较的是「本环节设备数」与「整条产线设备数」的变化
 
@@ -282,10 +277,10 @@ markers = [
 
 ## 已知限制
 
-- **分支爆炸已从「枚举」侧解决**（2026-10-26）：树改成需求传播后，设备数与原料不再依赖路径组合数；路径枚举只为主路径服务，顶层组合到 `max_route_candidates` 即停。DSP 实测：科技/升级类（5 种矩阵各 10 个）从 3.9 秒降到 0.09 秒，普通制造品 1~2 毫秒。
+- **不再有路径枚举**（2026-10-31）：树按需求传播建，替代路径从树上推导，`max_path_length` / `max_route_candidates` / 深度退避全部退役，深链宽链不会再被剪空。DSP 实测：`mission-completed` 10 ms、`universe-matrix` 8 ms、普通制造品 1~2 ms（旧实现光是给 `mission-completed` 枚举路径就要 130 ms，取消上限则要 13.7 秒 / 523 MB）。
 - **主路径仍是「配方文件里的第一条」**，不是全组合最优：多配方物品要换产线得用 `alts`/`use-path` 手动切；跨多个物品的联合最优（比如「铜锭走 A、铁锭走 B 时才最省」）目前没做全局求解。
 - **采集类空输入配方默认不展开**：采矿机/抽水机这类配方（输入为空）默认视为原料边界，想看采集设备把 `auto_expand_source_recipes` 置为 True。
-- **外部对账做过一轮**（2026-10-31，脚本 `tools/dsp_recon.py`、报告 `dsp-recon.md`）：用 FactorioLab 的 DSP 数据集 + 独立线性规划求解器核对引擎，判据是「每条链路『物品→配方』唯一时，引擎解 = LP 解」，三类案例逐位相等、抽查 9 个目标 7 个一致。两处不一致都有解释：引擎不拿别条配方的副产物顶需求（`space-warper` 差 2.4%）；`universe-matrix` 原先算不出路径，已修（见「多路径计算」里的贪心链兜底）。数值对不上时以游戏内实测为准。
+- **外部对账做过一轮**（2026-10-31，脚本 `tools/dsp_recon.py`、报告 `dsp-recon.md`）：用 FactorioLab 的 DSP 数据集 + 独立线性规划求解器核对引擎，判据是「每条链路『物品→配方』唯一时，引擎解 = LP 解」，三类案例逐位相等、抽查 9 个目标 7 个一致。两处不一致都有解释：引擎不拿别条配方的副产物顶需求（`space-warper` 差 2.4%）；`universe-matrix` 原先算不出，路径枚举退役后已能算。数值对不上时以游戏内实测为准。
 - **对照工具调研结论（2026-10-19，会话 `session-66c0e167`）**：最稳组合 = FactorioLab（独立 LP、DSP 数据 489 物品 / 496 配方、能自动选路）+ dsp-calc.pro（中文社区对照，每物品配方需手选）+ 0fuz/dsp-calc（单页矩阵法，只能当第三意见，数据不全）；`yuki-216/dsp-calc-opt` 与 dsp-calc 同源，不能算独立数据源。数值不一致时以游戏内实测为准。
 - **DSP 配方文件按「每台设备每秒」重生成**（2026-10-31）：`recipes/DSP.yaml` 461 条非采集配方，amount = 每次合成量 × 设备速度 ÷ 周期秒。旧版把「每次合成数量」当成了每秒量（451 条配方差 3～6 倍），已作废。仍存疑：`df-crystal-explosive-unit` / `antimatter-fuel-rod` / `deuteron-fuel-rod` 的批量是否符合游戏，需游戏内实测；`energy-exchanger` 的蓄电/放电两条配方互相引用，做线性规划时要排除。
 
@@ -302,4 +297,4 @@ markers = [
 - 修复 `_combine_paths` 零路径缺陷（配方的输入含基础原料时整条组合被吞），并补回归测试；新增 `recipes/DSP.yaml` 作为外部对账基准（2026-10-26）
 - 合成树改为「需求传播」构建（对照 AE2-VM 的 `applyAggregation`）：每个物品一个节点、设备数按累积需求算，路径枚举退居主路径选择，DSP 重型配方从 3.9 秒降到 0.09 秒（2026-10-26）
 - 物料平衡改为按「配方块」记账：多输出配方的次要产物进剩余副产物、两个产物都要用时机器只算一套，补 `tests/test_multi_output_recipes.py`；`recipes/DSP.yaml` 按「每台设备每秒」重生成，新增外部对账脚本 `tools/dsp_recon.py` 与报告 `dsp-recon.md`（2026-10-31）
-- 路径组合被 `max_path_length` 剪空时退回贪心链：DSP 的 `universe-matrix` 从「算不出来」变成 49 个节点、703 台设备，补 `tests/test_deep_chain_fallback.py`（2026-10-31）
+- 路径枚举退役：建树只取「目标物品的配方」，替代路径从树上推导；删掉 `find_production_paths`/`_combine_paths`/`_dedupe_and_limit_paths`/`_greedy_path`、`max_path_length`/`max_route_candidates`/深度退避、旧路径建树器与 `path_engine.py`，测试从 465 降到 406（删掉的都是被退役代码的用例）。`universe-matrix` 等深链目标从「被剪空」变成 8~10 ms 算出（2026-10-31）

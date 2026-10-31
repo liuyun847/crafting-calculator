@@ -157,20 +157,6 @@ def crafting_node():
 
 
 @pytest.fixture
-def path_comparison_engine():
-    """
-    创建 PathComparisonEngine 实例
-
-    Yields:
-        PathComparisonEngine: 路径对比引擎实例
-    """
-    from path_engine import PathComparisonEngine
-
-    engine = PathComparisonEngine()
-    yield engine
-
-
-@pytest.fixture
 def terminal_io():
     """
     创建 TerminalIO 实例

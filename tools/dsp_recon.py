@@ -182,16 +182,15 @@ def engine_metrics(calc: CraftingCalculator, item: str, rate: float,
         calc: 已加载配方文件的引擎
         item: 目标产物
         rate: 目标速度（个/秒）
-        root_recipe: 指定目标产物用哪条配方；None 表示按引擎默认（路径搜索的第一条）
+        root_recipe: 指定目标产物用哪条配方；None 表示按引擎默认（配方文件里的第一条）
 
     Returns:
         dict(total, devices, raw, byproducts, unbalanced)
     """
     if root_recipe is None:
-        paths = calc.find_production_paths(item)
-        if not paths:
+        root_recipe = calc.first_recipe(item)
+        if root_recipe is None:
             return dict(total=None, devices={}, raw={}, byproducts={}, unbalanced={})
-        root_recipe = paths[0][0]
     root = calc.build_aggregated_tree(item, rate, root_recipe)
     devices = calc.get_device_stats(root)
     return dict(

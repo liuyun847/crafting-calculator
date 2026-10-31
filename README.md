@@ -135,7 +135,6 @@ python -m pytest tests/ --cov=. --cov-report=html   # 覆盖率报告
 ├── application_controller.py # 无状态命令分发
 ├── calculator.py             # 核心计算引擎(合成树、设备数)
 ├── crafting_node.py          # 合成树节点
-├── path_engine.py            # 路径对比引擎(主/替代路径)
 ├── recipe_analyzer.py        # 配方分析(净产出、配方类型等)
 ├── byproduct_pool.py         # 副产品池
 ├── expression_parser.py      # 表达式与时间单位解析

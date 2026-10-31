@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-深/宽链路的兜底路径回归测试
+深/宽链路的建树回归测试
 
-`_combine_paths` 的 max_path_length 是给替代路径用的，但它同时会剪掉「链路本身
-就比上限长」的组合路径（DSP 的 universe-matrix：五条矩阵加起来 90 多个配方）。
-2026-10-31 起这种情况退回「每个物品取第一条配方」的贪心链，至少能出树。
+2026-10-31 路径枚举退役后，建树不再依赖「贯通路径」：目标物品取配方文件里的
+第一条配方，按需求传播铺开整张配方图。这里固定两件事：
+① 宽链路（单条路径会超过旧上限 50）照样能建树；
+② 多级链里出现基础原料时，基础原料当叶子，不会把链切断。
 """
 import pytest
 
@@ -19,8 +20,6 @@ def _make_calculator(recipe_manager, recipes):
 def _wide_recipes(fan_out: int = 60):
     """
     造一份「目标配方有 fan_out 个输入、每个输入各有一条配方」的宽链路
-
-    单条路径长度 = 1 + fan_out，超过 max_path_length（50），组合阶段会被全剪掉。
 
     Args:
         fan_out: 目标配方的输入个数
@@ -46,33 +45,72 @@ def _wide_recipes(fan_out: int = 60):
     return recipes, "成品"
 
 
-class TestGreedyPathFallback:
-    """路径组合被剪空时的兜底行为"""
+class TestChainBuilding:
+    """深链、宽链与基础原料边界的建树行为"""
 
-    def test_wide_chain_falls_back_to_greedy_path(self, recipe_manager):
-        """宽链路算不出组合路径，但仍要建出树"""
+    def test_wide_chain_builds_directly(self, recipe_manager):
+        """60 个输入的宽链路直接建树（旧实现要超过 50 个配方就被剪空）"""
         recipes, target = _wide_recipes(60)
         calc = _make_calculator(recipe_manager, recipes)
-
-        assert calc.find_production_paths(target) == []
 
         trees = calc.calculate_production_chain(target, 1.0)
 
-        assert trees, "宽链路应该有兜底路径"
+        assert trees, "宽链路应该能建出树"
         assert trees[0]["item_name"] == target
         assert calc._count_total_devices(trees[0]) == pytest.approx(61.0)
 
-    def test_greedy_path_ignores_source_recipes(self, recipe_manager):
-        """贪心链把采集类配方当原料边界，不会把采矿机挂进树里"""
-        recipes, target = _wide_recipes(60)
-        recipes["挖原料0"] = {
-            "device": "采矿机",
-            "inputs": {},
-            "outputs": {"原料0": {"amount": 1.0, "expression": "1"}},
+    def test_multilevel_chain_keeps_raw_material_leaf(self, recipe_manager):
+        """「成品 ← 中间件 ← 两种基础原料」三级链：基础原料当叶子，链不断"""
+        recipes = {
+            "甲冶炼": {
+                "device": "熔炉",
+                "inputs": {"甲矿": {"amount": 1.0, "expression": "1"}},
+                "outputs": {"甲锭": {"amount": 1.0, "expression": "1"}},
+            },
+            "乙冶炼": {
+                "device": "熔炉",
+                "inputs": {"乙矿": {"amount": 1.0, "expression": "1"}},
+                "outputs": {"乙锭": {"amount": 1.0, "expression": "1"}},
+            },
+            "中间件": {
+                "device": "组装机",
+                "inputs": {
+                    "甲锭": {"amount": 1.0, "expression": "1"},
+                    "乙锭": {"amount": 1.0, "expression": "1"},
+                },
+                "outputs": {"中间件": {"amount": 1.0, "expression": "1"}},
+            },
+            "成品": {
+                "device": "组装机",
+                "inputs": {"中间件": {"amount": 1.0, "expression": "1"}},
+                "outputs": {"成品": {"amount": 1.0, "expression": "1"}},
+            },
         }
         calc = _make_calculator(recipe_manager, recipes)
 
-        chain = calc._greedy_path("成品")
+        trees = calc.calculate_production_chain("成品", 1.0)
 
-        assert chain[0]["device"] == "组装机"
-        assert all(recipe.get("inputs") for recipe in chain)
+        assert len(trees) == 1
+        assert calc._count_total_devices(trees[0]) == pytest.approx(4.0)
+
+    def test_source_recipe_not_expanded(self, recipe_manager):
+        """采集类空输入配方不展开：采矿机不进设备统计"""
+        recipes = {
+            "挖矿": {
+                "device": "采矿机",
+                "inputs": {},
+                "outputs": {"矿石": {"amount": 1.0, "expression": "1"}},
+            },
+            "冶炼": {
+                "device": "熔炉",
+                "inputs": {"矿石": {"amount": 1.0, "expression": "1"}},
+                "outputs": {"锭": {"amount": 1.0, "expression": "1"}},
+            },
+        }
+        calc = _make_calculator(recipe_manager, recipes)
+
+        trees = calc.calculate_production_chain("锭", 1.0)
+
+        assert trees
+        assert "采矿机" not in str(trees[0])
+        assert calc._count_total_devices(trees[0]) == pytest.approx(1.0)
