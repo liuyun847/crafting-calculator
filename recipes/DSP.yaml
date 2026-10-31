@@ -1,0 +1,6948 @@
+# 生成数据：FactorioLab DSP 数据集（version 0.10.29.21950）
+# 口径：amount = 每台设备每秒的投入/产出量 = 每次合成量 × 设备速度 ÷ 周期秒（2026-10-31 重生成）
+# 设备：按数据集 maxMachineRank 规则选定；配方顺序沿用数据集顺序（引擎取「文件里第一条」当主路径）
+# 不含采集类配方（矿脉/抽气/轨道采集），原料视为不限量外购
+tesla-tower:
+  device: df-recomposing-assembler
+  inputs:
+    iron-ingot:
+      amount: 6.0
+      expression: 2*3/1
+    magnetic-coil:
+      amount: 3.0
+      expression: 1*3/1
+  outputs:
+    tesla-tower:
+      amount: 3.0
+      expression: 1*3/1
+wireless-power-tower:
+  device: df-recomposing-assembler
+  inputs:
+    plasma-exciter:
+      amount: 3.0
+      expression: 3*3/3
+    tesla-tower:
+      amount: 1.0
+      expression: 1*3/3
+  outputs:
+    wireless-power-tower:
+      amount: 1.0
+      expression: 1*3/3
+satellite-substation:
+  device: df-recomposing-assembler
+  inputs:
+    frame-material:
+      amount: 1.2
+      expression: 2*3/5
+    super-magnetic-ring:
+      amount: 6.0
+      expression: 10*3/5
+    wireless-power-tower:
+      amount: 0.6
+      expression: 1*3/5
+  outputs:
+    satellite-substation:
+      amount: 0.6
+      expression: 1*3/5
+wind-turbine:
+  device: df-recomposing-assembler
+  inputs:
+    gear:
+      amount: 0.75
+      expression: 1*3/4
+    iron-ingot:
+      amount: 4.5
+      expression: 6*3/4
+    magnetic-coil:
+      amount: 2.25
+      expression: 3*3/4
+  outputs:
+    wind-turbine:
+      amount: 0.75
+      expression: 1*3/4
+thermal-power-plant:
+  device: df-recomposing-assembler
+  inputs:
+    gear:
+      amount: 2.4
+      expression: 4*3/5
+    iron-ingot:
+      amount: 6.0
+      expression: 10*3/5
+    magnetic-coil:
+      amount: 2.4
+      expression: 4*3/5
+    stone-brick:
+      amount: 2.4
+      expression: 4*3/5
+  outputs:
+    thermal-power-plant:
+      amount: 0.6
+      expression: 1*3/5
+solar-panel:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 2.5
+      expression: 5*3/6
+    copper-ingot:
+      amount: 5.0
+      expression: 10*3/6
+    high-purity-silicon:
+      amount: 5.0
+      expression: 10*3/6
+  outputs:
+    solar-panel:
+      amount: 0.5
+      expression: 1*3/6
+accumulator:
+  device: df-recomposing-assembler
+  inputs:
+    crystal-silicon:
+      amount: 3.0
+      expression: 3*3/3
+    iron-ingot:
+      amount: 6.0
+      expression: 6*3/3
+    super-magnetic-ring:
+      amount: 1.0
+      expression: 1*3/3
+  outputs:
+    accumulator:
+      amount: 1.0
+      expression: 1*3/3
+geothermal-power-station:
+  device: df-recomposing-assembler
+  inputs:
+    copper-ingot:
+      amount: 10.0
+      expression: 20*3/6
+    photon-combiner:
+      amount: 2.0
+      expression: 4*3/6
+    steel:
+      amount: 7.5
+      expression: 15*3/6
+    super-magnetic-ring:
+      amount: 0.5
+      expression: 1*3/6
+  outputs:
+    geothermal-power-station:
+      amount: 0.5
+      expression: 1*3/6
+mini-fusion-power-plant:
+  device: df-recomposing-assembler
+  inputs:
+    carbon-nanotube:
+      amount: 2.4
+      expression: 8*3/10
+    processor:
+      amount: 1.2
+      expression: 4*3/10
+    super-magnetic-ring:
+      amount: 3.0
+      expression: 10*3/10
+    titanium-alloy:
+      amount: 3.6
+      expression: 12*3/10
+  outputs:
+    mini-fusion-power-plant:
+      amount: 0.3
+      expression: 1*3/10
+energy-exchanger:
+  device: df-recomposing-assembler
+  inputs:
+    particle-container:
+      amount: 1.6
+      expression: 8*3/15
+    processor:
+      amount: 8.0
+      expression: 40*3/15
+    steel:
+      amount: 8.0
+      expression: 40*3/15
+    titanium-alloy:
+      amount: 8.0
+      expression: 40*3/15
+  outputs:
+    energy-exchanger:
+      amount: 0.2
+      expression: 1*3/15
+ray-receiver:
+  device: df-recomposing-assembler
+  inputs:
+    high-purity-silicon:
+      amount: 7.5
+      expression: 20*3/8
+    photon-combiner:
+      amount: 3.75
+      expression: 10*3/8
+    processor:
+      amount: 1.875
+      expression: 5*3/8
+    steel:
+      amount: 7.5
+      expression: 20*3/8
+    super-magnetic-ring:
+      amount: 7.5
+      expression: 20*3/8
+  outputs:
+    ray-receiver:
+      amount: 0.375
+      expression: 1*3/8
+artificial-star:
+  device: df-recomposing-assembler
+  inputs:
+    annihilation-constraint-sphere:
+      amount: 1.0
+      expression: 10*3/30
+    frame-material:
+      amount: 2.0
+      expression: 20*3/30
+    quantum-chip:
+      amount: 1.0
+      expression: 10*3/30
+    titanium-alloy:
+      amount: 2.0
+      expression: 20*3/30
+  outputs:
+    artificial-star:
+      amount: 0.1
+      expression: 1*3/30
+accumulator-discharge:
+  device: energy-exchanger
+  inputs:
+    accumulator-full:
+      amount: 0.1
+      expression: 1*1/10
+  outputs:
+    accumulator:
+      amount: 0.1
+      expression: 1*1/10
+accumulator-full:
+  device: energy-exchanger
+  inputs:
+    accumulator:
+      amount: 0.1
+      expression: 1*1/10
+  outputs:
+    accumulator-full:
+      amount: 0.1
+      expression: 1*1/10
+conveyor-belt-1:
+  device: df-recomposing-assembler
+  inputs:
+    gear:
+      amount: 3.0
+      expression: 1*3/1
+    iron-ingot:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    conveyor-belt-1:
+      amount: 9.0
+      expression: 3*3/1
+conveyor-belt-2:
+  device: df-recomposing-assembler
+  inputs:
+    conveyor-belt-1:
+      amount: 9.0
+      expression: 3*3/1
+    electromagnetic-turbine:
+      amount: 3.0
+      expression: 1*3/1
+  outputs:
+    conveyor-belt-2:
+      amount: 9.0
+      expression: 3*3/1
+conveyor-belt-3:
+  device: df-recomposing-assembler
+  inputs:
+    conveyor-belt-2:
+      amount: 9.0
+      expression: 3*3/1
+    graphene:
+      amount: 3.0
+      expression: 1*3/1
+    super-magnetic-ring:
+      amount: 3.0
+      expression: 1*3/1
+  outputs:
+    conveyor-belt-3:
+      amount: 9.0
+      expression: 3*3/1
+splitter:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 1.5
+      expression: 1*3/2
+    gear:
+      amount: 3.0
+      expression: 2*3/2
+    iron-ingot:
+      amount: 4.5
+      expression: 3*3/2
+  outputs:
+    splitter:
+      amount: 1.5
+      expression: 1*3/2
+automatic-piler:
+  device: df-recomposing-assembler
+  inputs:
+    gear:
+      amount: 3.0
+      expression: 4*3/4
+    processor:
+      amount: 1.5
+      expression: 2*3/4
+    steel:
+      amount: 2.25
+      expression: 3*3/4
+    super-magnetic-ring:
+      amount: 0.75
+      expression: 1*3/4
+  outputs:
+    automatic-piler:
+      amount: 0.75
+      expression: 1*3/4
+traffic-monitor:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 3.0
+      expression: 2*3/2
+    gear:
+      amount: 3.0
+      expression: 2*3/2
+    glass:
+      amount: 1.5
+      expression: 1*3/2
+    iron-ingot:
+      amount: 4.5
+      expression: 3*3/2
+  outputs:
+    traffic-monitor:
+      amount: 1.5
+      expression: 1*3/2
+spray-coater:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 2.0
+      expression: 2*3/3
+    microcrystalline-component:
+      amount: 2.0
+      expression: 2*3/3
+    plasma-exciter:
+      amount: 2.0
+      expression: 2*3/3
+    steel:
+      amount: 4.0
+      expression: 4*3/3
+  outputs:
+    spray-coater:
+      amount: 1.0
+      expression: 1*3/3
+storage-1:
+  device: df-recomposing-assembler
+  inputs:
+    iron-ingot:
+      amount: 6.0
+      expression: 4*3/2
+    stone-brick:
+      amount: 6.0
+      expression: 4*3/2
+  outputs:
+    storage-1:
+      amount: 1.5
+      expression: 1*3/2
+storage-2:
+  device: df-recomposing-assembler
+  inputs:
+    steel:
+      amount: 6.0
+      expression: 8*3/4
+    stone-brick:
+      amount: 6.0
+      expression: 8*3/4
+  outputs:
+    storage-2:
+      amount: 0.75
+      expression: 1*3/4
+storage-tank:
+  device: df-recomposing-assembler
+  inputs:
+    glass:
+      amount: 6.0
+      expression: 4*3/2
+    iron-ingot:
+      amount: 12.0
+      expression: 8*3/2
+    stone-brick:
+      amount: 6.0
+      expression: 4*3/2
+  outputs:
+    storage-tank:
+      amount: 1.5
+      expression: 1*3/2
+logistics-distributor:
+  device: df-recomposing-assembler
+  inputs:
+    iron-ingot:
+      amount: 3.0
+      expression: 8*3/8
+    plasma-exciter:
+      amount: 1.5
+      expression: 4*3/8
+    processor:
+      amount: 1.5
+      expression: 4*3/8
+  outputs:
+    logistics-distributor:
+      amount: 0.375
+      expression: 1*3/8
+planetary-logistics-station:
+  device: df-recomposing-assembler
+  inputs:
+    particle-container:
+      amount: 3.0
+      expression: 20*3/20
+    processor:
+      amount: 6.0
+      expression: 40*3/20
+    steel:
+      amount: 6.0
+      expression: 40*3/20
+    titanium-ingot:
+      amount: 6.0
+      expression: 40*3/20
+  outputs:
+    planetary-logistics-station:
+      amount: 0.15
+      expression: 1*3/20
+interstellar-logistics-station:
+  device: df-recomposing-assembler
+  inputs:
+    particle-container:
+      amount: 2.0
+      expression: 20*3/30
+    planetary-logistics-station:
+      amount: 0.1
+      expression: 1*3/30
+    titanium-alloy:
+      amount: 4.0
+      expression: 40*3/30
+  outputs:
+    interstellar-logistics-station:
+      amount: 0.1
+      expression: 1*3/30
+orbital-collector:
+  device: df-recomposing-assembler
+  inputs:
+    accumulator-full:
+      amount: 2.0
+      expression: 20*3/30
+    interstellar-logistics-station:
+      amount: 0.1
+      expression: 1*3/30
+    reinforced-thruster:
+      amount: 2.0
+      expression: 20*3/30
+    super-magnetic-ring:
+      amount: 5.0
+      expression: 50*3/30
+  outputs:
+    orbital-collector:
+      amount: 0.1
+      expression: 1*3/30
+sorter-1:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 3.0
+      expression: 1*3/1
+    iron-ingot:
+      amount: 3.0
+      expression: 1*3/1
+  outputs:
+    sorter-1:
+      amount: 3.0
+      expression: 1*3/1
+sorter-2:
+  device: df-recomposing-assembler
+  inputs:
+    electric-motor:
+      amount: 3.0
+      expression: 1*3/1
+    sorter-1:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    sorter-2:
+      amount: 6.0
+      expression: 2*3/1
+sorter-3:
+  device: df-recomposing-assembler
+  inputs:
+    electromagnetic-turbine:
+      amount: 3.0
+      expression: 1*3/1
+    sorter-2:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    sorter-3:
+      amount: 6.0
+      expression: 2*3/1
+sorter-4:
+  device: df-recomposing-assembler
+  inputs:
+    processor:
+      amount: 3.0
+      expression: 1*3/1
+    sorter-3:
+      amount: 6.0
+      expression: 2*3/1
+    super-magnetic-ring:
+      amount: 3.0
+      expression: 1*3/1
+  outputs:
+    sorter-4:
+      amount: 3.0
+      expression: 1*3/1
+mining-machine:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 2.0
+      expression: 2*3/3
+    gear:
+      amount: 2.0
+      expression: 2*3/3
+    iron-ingot:
+      amount: 4.0
+      expression: 4*3/3
+    magnetic-coil:
+      amount: 2.0
+      expression: 2*3/3
+  outputs:
+    mining-machine:
+      amount: 1.0
+      expression: 1*3/3
+advanced-mining-machine:
+  device: df-recomposing-assembler
+  inputs:
+    frame-material:
+      amount: 1.5
+      expression: 10*3/20
+    optical-grating-crystal:
+      amount: 6.0
+      expression: 40*3/20
+    quantum-chip:
+      amount: 0.6
+      expression: 4*3/20
+    super-magnetic-ring:
+      amount: 1.5
+      expression: 10*3/20
+    titanium-alloy:
+      amount: 3.0
+      expression: 20*3/20
+  outputs:
+    advanced-mining-machine:
+      amount: 0.15
+      expression: 1*3/20
+water-pump:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 1.5
+      expression: 2*3/4
+    electric-motor:
+      amount: 3.0
+      expression: 4*3/4
+    iron-ingot:
+      amount: 6.0
+      expression: 8*3/4
+    stone-brick:
+      amount: 3.0
+      expression: 4*3/4
+  outputs:
+    water-pump:
+      amount: 0.75
+      expression: 1*3/4
+oil-extractor:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 2.25
+      expression: 6*3/8
+    plasma-exciter:
+      amount: 1.5
+      expression: 4*3/8
+    steel:
+      amount: 4.5
+      expression: 12*3/8
+    stone-brick:
+      amount: 4.5
+      expression: 12*3/8
+  outputs:
+    oil-extractor:
+      amount: 0.375
+      expression: 1*3/8
+oil-refinery:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 3.0
+      expression: 6*3/6
+    plasma-exciter:
+      amount: 3.0
+      expression: 6*3/6
+    steel:
+      amount: 5.0
+      expression: 10*3/6
+    stone-brick:
+      amount: 5.0
+      expression: 10*3/6
+  outputs:
+    oil-refinery:
+      amount: 0.5
+      expression: 1*3/6
+fractionator:
+  device: df-recomposing-assembler
+  inputs:
+    glass:
+      amount: 4.0
+      expression: 4*3/3
+    processor:
+      amount: 1.0
+      expression: 1*3/3
+    steel:
+      amount: 8.0
+      expression: 8*3/3
+    stone-brick:
+      amount: 4.0
+      expression: 4*3/3
+  outputs:
+    fractionator:
+      amount: 1.0
+      expression: 1*3/3
+chemical-plant:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 1.2
+      expression: 2*3/5
+    glass:
+      amount: 4.8
+      expression: 8*3/5
+    steel:
+      amount: 4.8
+      expression: 8*3/5
+    stone-brick:
+      amount: 4.8
+      expression: 8*3/5
+  outputs:
+    chemical-plant:
+      amount: 0.6
+      expression: 1*3/5
+quantum-chemical-plant:
+  device: df-recomposing-assembler
+  inputs:
+    chemical-plant:
+      amount: 0.3
+      expression: 1*3/10
+    quantum-chip:
+      amount: 0.9
+      expression: 3*3/10
+    strange-matter:
+      amount: 0.9
+      expression: 3*3/10
+    titanium-glass:
+      amount: 3.0
+      expression: 10*3/10
+  outputs:
+    quantum-chemical-plant:
+      amount: 0.3
+      expression: 1*3/10
+miniature-particle-collider:
+  device: df-recomposing-assembler
+  inputs:
+    frame-material:
+      amount: 4.0
+      expression: 20*3/15
+    graphene:
+      amount: 2.0
+      expression: 10*3/15
+    processor:
+      amount: 1.6
+      expression: 8*3/15
+    super-magnetic-ring:
+      amount: 5.0
+      expression: 25*3/15
+    titanium-alloy:
+      amount: 4.0
+      expression: 20*3/15
+  outputs:
+    miniature-particle-collider:
+      amount: 0.2
+      expression: 1*3/15
+arc-smelter:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 4.0
+      expression: 4*3/3
+    iron-ingot:
+      amount: 4.0
+      expression: 4*3/3
+    magnetic-coil:
+      amount: 2.0
+      expression: 2*3/3
+    stone-brick:
+      amount: 2.0
+      expression: 2*3/3
+  outputs:
+    arc-smelter:
+      amount: 1.0
+      expression: 1*3/3
+plane-smelter:
+  device: df-recomposing-assembler
+  inputs:
+    arc-smelter:
+      amount: 0.6
+      expression: 1*3/5
+    frame-material:
+      amount: 3.0
+      expression: 5*3/5
+    plane-filter:
+      amount: 2.4
+      expression: 4*3/5
+    unipolar-magnet:
+      amount: 9.0
+      expression: 15*3/5
+  outputs:
+    plane-smelter:
+      amount: 0.6
+      expression: 1*3/5
+df-negentropy-smelter:
+  device: df-recomposing-assembler
+  inputs:
+    df-energy-shard:
+      amount: 15.0
+      expression: 30*3/6
+    df-negentropy-singularity:
+      amount: 5.0
+      expression: 10*3/6
+    plane-smelter:
+      amount: 0.5
+      expression: 1*3/6
+    quantum-chip:
+      amount: 2.0
+      expression: 4*3/6
+  outputs:
+    df-negentropy-smelter:
+      amount: 0.5
+      expression: 1*3/6
+assembling-machine-1:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 6.0
+      expression: 4*3/2
+    gear:
+      amount: 12.0
+      expression: 8*3/2
+    iron-ingot:
+      amount: 6.0
+      expression: 4*3/2
+  outputs:
+    assembling-machine-1:
+      amount: 1.5
+      expression: 1*3/2
+assembling-machine-2:
+  device: df-recomposing-assembler
+  inputs:
+    assembling-machine-1:
+      amount: 1.0
+      expression: 1*3/3
+    graphene:
+      amount: 8.0
+      expression: 8*3/3
+    processor:
+      amount: 4.0
+      expression: 4*3/3
+  outputs:
+    assembling-machine-2:
+      amount: 1.0
+      expression: 1*3/3
+assembling-machine-3:
+  device: df-recomposing-assembler
+  inputs:
+    assembling-machine-2:
+      amount: 0.75
+      expression: 1*3/4
+    particle-broadband:
+      amount: 6.0
+      expression: 8*3/4
+    quantum-chip:
+      amount: 1.5
+      expression: 2*3/4
+  outputs:
+    assembling-machine-3:
+      amount: 0.75
+      expression: 1*3/4
+df-recomposing-assembler:
+  device: df-recomposing-assembler
+  inputs:
+    assembling-machine-3:
+      amount: 0.6
+      expression: 1*3/5
+    df-energy-shard:
+      amount: 18.0
+      expression: 30*3/5
+    df-matter-recombinator:
+      amount: 6.0
+      expression: 10*3/5
+    quantum-chip:
+      amount: 2.4
+      expression: 4*3/5
+  outputs:
+    df-recomposing-assembler:
+      amount: 0.6
+      expression: 1*3/5
+matrix-lab:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 4.0
+      expression: 4*3/3
+    glass:
+      amount: 4.0
+      expression: 4*3/3
+    iron-ingot:
+      amount: 8.0
+      expression: 8*3/3
+    magnetic-coil:
+      amount: 4.0
+      expression: 4*3/3
+  outputs:
+    matrix-lab:
+      amount: 1.0
+      expression: 1*3/3
+df-self-evolution-lab:
+  device: df-recomposing-assembler
+  inputs:
+    df-dark-fog-matrix:
+      amount: 15.0
+      expression: 20*3/4
+    df-silicon-based-neuron:
+      amount: 7.5
+      expression: 10*3/4
+    matrix-lab:
+      amount: 0.75
+      expression: 1*3/4
+    quantum-chip:
+      amount: 3.0
+      expression: 4*3/4
+  outputs:
+    df-self-evolution-lab:
+      amount: 0.75
+      expression: 1*3/4
+holo-beacon:
+  device: df-recomposing-assembler
+  inputs:
+    iron-ingot:
+      amount: 2.25
+      expression: 3*3/4
+    prism:
+      amount: 3.0
+      expression: 4*3/4
+    plasma-exciter:
+      amount: 1.5
+      expression: 2*3/4
+    circuit-board:
+      amount: 1.5
+      expression: 2*3/4
+  outputs:
+    holo-beacon:
+      amount: 0.75
+      expression: 1*3/4
+em-rail-ejector:
+  device: df-recomposing-assembler
+  inputs:
+    gear:
+      amount: 10.0
+      expression: 20*3/6
+    processor:
+      amount: 2.5
+      expression: 5*3/6
+    steel:
+      amount: 10.0
+      expression: 20*3/6
+    super-magnetic-ring:
+      amount: 5.0
+      expression: 10*3/6
+  outputs:
+    em-rail-ejector:
+      amount: 0.5
+      expression: 1*3/6
+vertical-launching-silo:
+  device: df-recomposing-assembler
+  inputs:
+    frame-material:
+      amount: 3.0
+      expression: 30*3/30
+    graviton-lens:
+      amount: 2.0
+      expression: 20*3/30
+    quantum-chip:
+      amount: 1.0
+      expression: 10*3/30
+    titanium-alloy:
+      amount: 8.0
+      expression: 80*3/30
+  outputs:
+    vertical-launching-silo:
+      amount: 0.1
+      expression: 1*3/30
+df-gauss-turret:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 1.5
+      expression: 2*3/4
+    gear:
+      amount: 6.0
+      expression: 8*3/4
+    iron-ingot:
+      amount: 6.0
+      expression: 8*3/4
+    magnetic-coil:
+      amount: 3.0
+      expression: 4*3/4
+  outputs:
+    df-gauss-turret:
+      amount: 0.75
+      expression: 1*3/4
+df-missile-turret:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 6.0
+      expression: 12*3/6
+    df-engine:
+      amount: 3.0
+      expression: 6*3/6
+    electric-motor:
+      amount: 3.0
+      expression: 6*3/6
+    steel:
+      amount: 4.0
+      expression: 8*3/6
+  outputs:
+    df-missile-turret:
+      amount: 0.5
+      expression: 1*3/6
+df-implosion-cannon:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 6.0
+      expression: 10*3/5
+    electric-motor:
+      amount: 4.8
+      expression: 8*3/5
+    steel:
+      amount: 6.0
+      expression: 10*3/5
+    super-magnetic-ring:
+      amount: 1.2
+      expression: 2*3/5
+  outputs:
+    df-implosion-cannon:
+      amount: 0.6
+      expression: 1*3/5
+df-laser-turret:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 3.0
+      expression: 6*3/6
+    photon-combiner:
+      amount: 4.5
+      expression: 9*3/6
+    plasma-exciter:
+      amount: 3.0
+      expression: 6*3/6
+    steel:
+      amount: 4.5
+      expression: 9*3/6
+  outputs:
+    df-laser-turret:
+      amount: 0.5
+      expression: 1*3/6
+df-plasma-turret:
+  device: df-recomposing-assembler
+  inputs:
+    plasma-exciter:
+      amount: 1.5
+      expression: 5*3/10
+    processor:
+      amount: 1.5
+      expression: 5*3/10
+    super-magnetic-ring:
+      amount: 3.0
+      expression: 10*3/10
+    titanium-alloy:
+      amount: 6.0
+      expression: 20*3/10
+    titanium-glass:
+      amount: 3.0
+      expression: 10*3/10
+  outputs:
+    df-plasma-turret:
+      amount: 0.3
+      expression: 1*3/10
+df-plasma-turret-sr:
+  device: df-recomposing-assembler
+  inputs:
+    plasma-exciter:
+      amount: 1.875
+      expression: 5*3/8
+    processor:
+      amount: 1.875
+      expression: 5*3/8
+    steel:
+      amount: 5.625
+      expression: 15*3/8
+    super-magnetic-ring:
+      amount: 1.875
+      expression: 5*3/8
+  outputs:
+    df-plasma-turret-sr:
+      amount: 0.375
+      expression: 1*3/8
+df-battlefield-analysis-base:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 9.0
+      expression: 18*3/6
+    df-engine:
+      amount: 6.0
+      expression: 12*3/6
+    microcrystalline-component:
+      amount: 3.0
+      expression: 6*3/6
+    steel:
+      amount: 6.0
+      expression: 12*3/6
+  outputs:
+    df-battlefield-analysis-base:
+      amount: 0.5
+      expression: 1*3/6
+df-jammer-tower:
+  device: df-recomposing-assembler
+  inputs:
+    copper-ingot:
+      amount: 7.2
+      expression: 12*3/5
+    diamond:
+      amount: 3.6
+      expression: 6*3/5
+    plasma-exciter:
+      amount: 5.4
+      expression: 9*3/5
+    processor:
+      amount: 1.8
+      expression: 3*3/5
+  outputs:
+    df-jammer-tower:
+      amount: 0.6
+      expression: 1*3/5
+df-signal-tower:
+  device: df-recomposing-assembler
+  inputs:
+    crystal-silicon:
+      amount: 3.0
+      expression: 6*3/6
+    steel:
+      amount: 6.0
+      expression: 12*3/6
+    wireless-power-tower:
+      amount: 1.0
+      expression: 2*3/6
+  outputs:
+    df-signal-tower:
+      amount: 0.5
+      expression: 1*3/6
+df-planetary-shield-generator:
+  device: df-recomposing-assembler
+  inputs:
+    electromagnetic-turbine:
+      amount: 6.0
+      expression: 20*3/10
+    particle-container:
+      amount: 1.5
+      expression: 5*3/10
+    steel:
+      amount: 6.0
+      expression: 20*3/10
+    super-magnetic-ring:
+      amount: 1.5
+      expression: 5*3/10
+  outputs:
+    df-planetary-shield-generator:
+      amount: 0.3
+      expression: 1*3/10
+iron-ingot:
+  device: df-negentropy-smelter
+  inputs:
+    iron-ore:
+      amount: 3.0
+      expression: 1*3/1
+  outputs:
+    iron-ingot:
+      amount: 3.0
+      expression: 1*3/1
+copper-ingot:
+  device: df-negentropy-smelter
+  inputs:
+    copper-ore:
+      amount: 3.0
+      expression: 1*3/1
+  outputs:
+    copper-ingot:
+      amount: 3.0
+      expression: 1*3/1
+high-purity-silicon:
+  device: df-negentropy-smelter
+  inputs:
+    silicon-ore:
+      amount: 3.0
+      expression: 2*3/2
+  outputs:
+    high-purity-silicon:
+      amount: 1.5
+      expression: 1*3/2
+titanium-ingot:
+  device: df-negentropy-smelter
+  inputs:
+    titanium-ore:
+      amount: 3.0
+      expression: 2*3/2
+  outputs:
+    titanium-ingot:
+      amount: 1.5
+      expression: 1*3/2
+stone-brick:
+  device: df-negentropy-smelter
+  inputs:
+    stone:
+      amount: 3.0
+      expression: 1*3/1
+  outputs:
+    stone-brick:
+      amount: 3.0
+      expression: 1*3/1
+energetic-graphite:
+  device: df-negentropy-smelter
+  inputs:
+    coal:
+      amount: 3.0
+      expression: 2*3/2
+  outputs:
+    energetic-graphite:
+      amount: 1.5
+      expression: 1*3/2
+plasma-refining:
+  device: oil-refinery
+  inputs:
+    crude-oil:
+      amount: 0.5
+      expression: 2*1/4
+  outputs:
+    hydrogen:
+      amount: 0.25
+      expression: 1*1/4
+    refined-oil:
+      amount: 0.5
+      expression: 2*1/4
+graphene:
+  device: quantum-chemical-plant
+  inputs:
+    energetic-graphite:
+      amount: 2.0
+      expression: 3*2/3
+    sulfuric-acid:
+      amount: 0.666666667
+      expression: 1*2/3
+  outputs:
+    graphene:
+      amount: 1.333333333
+      expression: 2*2/3
+plastic:
+  device: quantum-chemical-plant
+  inputs:
+    energetic-graphite:
+      amount: 0.666666667
+      expression: 1*2/3
+    refined-oil:
+      amount: 1.333333333
+      expression: 2*2/3
+  outputs:
+    plastic:
+      amount: 0.666666667
+      expression: 1*2/3
+proliferator-1:
+  device: df-recomposing-assembler
+  inputs:
+    coal:
+      amount: 6.0
+      expression: 1*3/0.5
+  outputs:
+    proliferator-1:
+      amount: 6.0
+      expression: 1*3/0.5
+proliferator-2:
+  device: df-recomposing-assembler
+  inputs:
+    diamond:
+      amount: 3.0
+      expression: 1*3/1
+    proliferator-1:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    proliferator-2:
+      amount: 3.0
+      expression: 1*3/1
+proliferator-3:
+  device: df-recomposing-assembler
+  inputs:
+    carbon-nanotube:
+      amount: 1.5
+      expression: 1*3/2
+    proliferator-2:
+      amount: 3.0
+      expression: 2*3/2
+  outputs:
+    proliferator-3:
+      amount: 1.5
+      expression: 1*3/2
+df-magnum-ammo-box:
+  device: df-recomposing-assembler
+  inputs:
+    copper-ingot:
+      amount: 9.0
+      expression: 3*3/1
+  outputs:
+    df-magnum-ammo-box:
+      amount: 3.0
+      expression: 1*3/1
+df-missile-set:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 4.5
+      expression: 3*3/2
+    copper-ingot:
+      amount: 9.0
+      expression: 6*3/2
+    df-combustible-unit:
+      amount: 3.0
+      expression: 2*3/2
+    df-engine:
+      amount: 1.5
+      expression: 1*3/2
+  outputs:
+    df-missile-set:
+      amount: 1.5
+      expression: 1*3/2
+magnet:
+  device: df-negentropy-smelter
+  inputs:
+    iron-ore:
+      amount: 2.0
+      expression: 1*3/1.5
+  outputs:
+    magnet:
+      amount: 2.0
+      expression: 1*3/1.5
+magnetic-coil:
+  device: df-recomposing-assembler
+  inputs:
+    copper-ingot:
+      amount: 3.0
+      expression: 1*3/1
+    magnet:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    magnetic-coil:
+      amount: 6.0
+      expression: 2*3/1
+crystal-silicon:
+  device: df-negentropy-smelter
+  inputs:
+    high-purity-silicon:
+      amount: 1.5
+      expression: 1*3/2
+  outputs:
+    crystal-silicon:
+      amount: 1.5
+      expression: 1*3/2
+titanium-alloy:
+  device: df-negentropy-smelter
+  inputs:
+    steel:
+      amount: 1.0
+      expression: 4*3/12
+    sulfuric-acid:
+      amount: 2.0
+      expression: 8*3/12
+    titanium-ingot:
+      amount: 1.0
+      expression: 4*3/12
+  outputs:
+    titanium-alloy:
+      amount: 1.0
+      expression: 4*3/12
+glass:
+  device: df-negentropy-smelter
+  inputs:
+    stone:
+      amount: 3.0
+      expression: 2*3/2
+  outputs:
+    glass:
+      amount: 1.5
+      expression: 1*3/2
+diamond:
+  device: df-negentropy-smelter
+  inputs:
+    energetic-graphite:
+      amount: 1.5
+      expression: 1*3/2
+  outputs:
+    diamond:
+      amount: 1.5
+      expression: 1*3/2
+organic-crystal:
+  device: quantum-chemical-plant
+  inputs:
+    plastic:
+      amount: 0.666666667
+      expression: 2*2/6
+    refined-oil:
+      amount: 0.333333333
+      expression: 1*2/6
+    water:
+      amount: 0.333333333
+      expression: 1*2/6
+  outputs:
+    organic-crystal:
+      amount: 0.333333333
+      expression: 1*2/6
+df-combustible-unit:
+  device: df-recomposing-assembler
+  inputs:
+    coal:
+      amount: 3.0
+      expression: 3*3/3
+  outputs:
+    df-combustible-unit:
+      amount: 1.0
+      expression: 1*3/3
+df-explosive-unit:
+  device: quantum-chemical-plant
+  inputs:
+    df-combustible-unit:
+      amount: 0.666666667
+      expression: 2*2/6
+    plastic:
+      amount: 0.666666667
+      expression: 2*2/6
+    sulfuric-acid:
+      amount: 0.333333333
+      expression: 1*2/6
+  outputs:
+    df-explosive-unit:
+      amount: 0.666666667
+      expression: 2*2/6
+df-crystal-explosive-unit:
+  device: quantum-chemical-plant
+  inputs:
+    casimir-crystal:
+      amount: 0.083333333
+      expression: 1*2/24
+    crystal-silicon:
+      amount: 0.666666667
+      expression: 8*2/24
+    df-explosive-unit:
+      amount: 0.666666667
+      expression: 8*2/24
+  outputs:
+    df-crystal-explosive-unit:
+      amount: 0.666666667
+      expression: 8*2/24
+df-titanium-ammo-box:
+  device: df-recomposing-assembler
+  inputs:
+    df-magnum-ammo-box:
+      amount: 1.5
+      expression: 1*3/2
+    titanium-ingot:
+      amount: 3.0
+      expression: 2*3/2
+  outputs:
+    df-titanium-ammo-box:
+      amount: 1.5
+      expression: 1*3/2
+df-supersonic-missile-set:
+  device: df-recomposing-assembler
+  inputs:
+    df-explosive-unit:
+      amount: 3.0
+      expression: 4*3/4
+    df-missile-set:
+      amount: 1.5
+      expression: 2*3/4
+    processor:
+      amount: 3.0
+      expression: 4*3/4
+    thruster:
+      amount: 1.5
+      expression: 2*3/4
+  outputs:
+    df-supersonic-missile-set:
+      amount: 1.5
+      expression: 2*3/4
+steel:
+  device: df-negentropy-smelter
+  inputs:
+    iron-ingot:
+      amount: 3.0
+      expression: 3*3/3
+  outputs:
+    steel:
+      amount: 1.0
+      expression: 1*3/3
+electric-motor:
+  device: df-recomposing-assembler
+  inputs:
+    gear:
+      amount: 1.5
+      expression: 1*3/2
+    iron-ingot:
+      amount: 3.0
+      expression: 2*3/2
+    magnetic-coil:
+      amount: 1.5
+      expression: 1*3/2
+  outputs:
+    electric-motor:
+      amount: 1.5
+      expression: 1*3/2
+titanium-glass:
+  device: df-recomposing-assembler
+  inputs:
+    glass:
+      amount: 1.2
+      expression: 2*3/5
+    titanium-ingot:
+      amount: 1.2
+      expression: 2*3/5
+    water:
+      amount: 1.2
+      expression: 2*3/5
+  outputs:
+    titanium-glass:
+      amount: 1.2
+      expression: 2*3/5
+prism:
+  device: df-recomposing-assembler
+  inputs:
+    glass:
+      amount: 4.5
+      expression: 3*3/2
+  outputs:
+    prism:
+      amount: 3.0
+      expression: 2*3/2
+reforming-refine:
+  device: oil-refinery
+  inputs:
+    coal:
+      amount: 0.25
+      expression: 1*1/4
+    hydrogen:
+      amount: 0.25
+      expression: 1*1/4
+    refined-oil:
+      amount: 0.5
+      expression: 2*1/4
+  outputs:
+    refined-oil:
+      amount: 0.75
+      expression: 3*1/4
+titanium-crystal:
+  device: df-recomposing-assembler
+  inputs:
+    organic-crystal:
+      amount: 0.75
+      expression: 1*3/4
+    titanium-ingot:
+      amount: 2.25
+      expression: 3*3/4
+  outputs:
+    titanium-crystal:
+      amount: 0.75
+      expression: 1*3/4
+df-engine:
+  device: df-recomposing-assembler
+  inputs:
+    copper-ingot:
+      amount: 2.0
+      expression: 2*3/3
+    magnetic-coil:
+      amount: 1.0
+      expression: 1*3/3
+  outputs:
+    df-engine:
+      amount: 1.0
+      expression: 1*3/3
+thruster:
+  device: df-recomposing-assembler
+  inputs:
+    copper-ingot:
+      amount: 2.25
+      expression: 3*3/4
+    steel:
+      amount: 1.5
+      expression: 2*3/4
+  outputs:
+    thruster:
+      amount: 0.75
+      expression: 1*3/4
+reinforced-thruster:
+  device: df-recomposing-assembler
+  inputs:
+    electromagnetic-turbine:
+      amount: 2.5
+      expression: 5*3/6
+    titanium-alloy:
+      amount: 2.5
+      expression: 5*3/6
+  outputs:
+    reinforced-thruster:
+      amount: 0.5
+      expression: 1*3/6
+df-superalloy-ammo-box:
+  device: df-recomposing-assembler
+  inputs:
+    df-titanium-ammo-box:
+      amount: 1.0
+      expression: 1*3/3
+    titanium-alloy:
+      amount: 1.0
+      expression: 1*3/3
+  outputs:
+    df-superalloy-ammo-box:
+      amount: 1.0
+      expression: 1*3/3
+df-gravity-missile-set:
+  device: df-recomposing-assembler
+  inputs:
+    df-crystal-explosive-unit:
+      amount: 3.0
+      expression: 6*3/6
+    df-supersonic-missile-set:
+      amount: 1.5
+      expression: 3*3/6
+    strange-matter:
+      amount: 1.5
+      expression: 3*3/6
+  outputs:
+    df-gravity-missile-set:
+      amount: 1.5
+      expression: 3*3/6
+gear:
+  device: df-recomposing-assembler
+  inputs:
+    iron-ingot:
+      amount: 3.0
+      expression: 1*3/1
+  outputs:
+    gear:
+      amount: 3.0
+      expression: 1*3/1
+electromagnetic-turbine:
+  device: df-recomposing-assembler
+  inputs:
+    electric-motor:
+      amount: 3.0
+      expression: 2*3/2
+    magnetic-coil:
+      amount: 3.0
+      expression: 2*3/2
+  outputs:
+    electromagnetic-turbine:
+      amount: 1.5
+      expression: 1*3/2
+circuit-board:
+  device: df-recomposing-assembler
+  inputs:
+    copper-ingot:
+      amount: 3.0
+      expression: 1*3/1
+    iron-ingot:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    circuit-board:
+      amount: 6.0
+      expression: 2*3/1
+graviton-lens:
+  device: df-recomposing-assembler
+  inputs:
+    diamond:
+      amount: 2.0
+      expression: 4*3/6
+    strange-matter:
+      amount: 0.5
+      expression: 1*3/6
+  outputs:
+    graviton-lens:
+      amount: 0.5
+      expression: 1*3/6
+df-dark-fog-lens:
+  device: df-recomposing-assembler
+  inputs:
+    graviton-lens:
+      amount: 0.5
+      expression: 1*3/6
+    df-dark-fog-matrix:
+      amount: 6.0
+      expression: 12*3/6
+  outputs:
+    df-dark-fog-lens:
+      amount: 0.5
+      expression: 1*3/6
+sulfuric-acid:
+  device: quantum-chemical-plant
+  inputs:
+    refined-oil:
+      amount: 2.0
+      expression: 6*2/6
+    stone:
+      amount: 2.666666667
+      expression: 8*2/6
+    water:
+      amount: 1.333333333
+      expression: 4*2/6
+  outputs:
+    sulfuric-acid:
+      amount: 1.333333333
+      expression: 4*2/6
+deuterium-fractionation:
+  device: fractionator
+  inputs:
+    hydrogen:
+      amount: 0.01
+      expression: 0.01*1/1
+  outputs:
+    deuterium:
+      amount: 0.01
+      expression: 0.01*1/1
+carbon-nanotube:
+  device: quantum-chemical-plant
+  inputs:
+    graphene:
+      amount: 1.5
+      expression: 3*2/4
+    titanium-ingot:
+      amount: 0.5
+      expression: 1*2/4
+  outputs:
+    carbon-nanotube:
+      amount: 1.0
+      expression: 2*2/4
+strange-matter:
+  device: miniature-particle-collider
+  inputs:
+    deuterium:
+      amount: 1.25
+      expression: 10*1/8
+    iron-ingot:
+      amount: 0.25
+      expression: 2*1/8
+    particle-container:
+      amount: 0.25
+      expression: 2*1/8
+  outputs:
+    strange-matter:
+      amount: 0.125
+      expression: 1*1/8
+logistics-bot:
+  device: df-recomposing-assembler
+  inputs:
+    df-engine:
+      amount: 1.5
+      expression: 1*3/2
+    iron-ingot:
+      amount: 3.0
+      expression: 2*3/2
+    processor:
+      amount: 1.5
+      expression: 1*3/2
+  outputs:
+    logistics-bot:
+      amount: 1.5
+      expression: 1*3/2
+logistics-drone:
+  device: df-recomposing-assembler
+  inputs:
+    iron-ingot:
+      amount: 3.75
+      expression: 5*3/4
+    processor:
+      amount: 1.5
+      expression: 2*3/4
+    thruster:
+      amount: 1.5
+      expression: 2*3/4
+  outputs:
+    logistics-drone:
+      amount: 0.75
+      expression: 1*3/4
+logistics-vessel:
+  device: df-recomposing-assembler
+  inputs:
+    processor:
+      amount: 5.0
+      expression: 10*3/6
+    reinforced-thruster:
+      amount: 1.0
+      expression: 2*3/6
+    titanium-alloy:
+      amount: 5.0
+      expression: 10*3/6
+  outputs:
+    logistics-vessel:
+      amount: 0.5
+      expression: 1*3/6
+df-plasma-capsule:
+  device: df-recomposing-assembler
+  inputs:
+    deuterium:
+      amount: 15.0
+      expression: 10*3/2
+    graphene:
+      amount: 1.5
+      expression: 1*3/2
+    magnet:
+      amount: 3.0
+      expression: 2*3/2
+  outputs:
+    df-plasma-capsule:
+      amount: 1.5
+      expression: 1*3/2
+df-shell-set:
+  device: df-recomposing-assembler
+  inputs:
+    copper-ingot:
+      amount: 18.0
+      expression: 9*3/1.5
+    df-combustible-unit:
+      amount: 4.0
+      expression: 2*3/1.5
+  outputs:
+    df-shell-set:
+      amount: 2.0
+      expression: 1*3/1.5
+plasma-exciter:
+  device: df-recomposing-assembler
+  inputs:
+    magnetic-coil:
+      amount: 6.0
+      expression: 4*3/2
+    prism:
+      amount: 3.0
+      expression: 2*3/2
+  outputs:
+    plasma-exciter:
+      amount: 1.5
+      expression: 1*3/2
+super-magnetic-ring:
+  device: df-recomposing-assembler
+  inputs:
+    electromagnetic-turbine:
+      amount: 2.0
+      expression: 2*3/3
+    energetic-graphite:
+      amount: 1.0
+      expression: 1*3/3
+    magnet:
+      amount: 3.0
+      expression: 3*3/3
+  outputs:
+    super-magnetic-ring:
+      amount: 1.0
+      expression: 1*3/3
+particle-broadband:
+  device: df-recomposing-assembler
+  inputs:
+    carbon-nanotube:
+      amount: 0.75
+      expression: 2*3/8
+    crystal-silicon:
+      amount: 0.75
+      expression: 2*3/8
+    plastic:
+      amount: 0.375
+      expression: 1*3/8
+  outputs:
+    particle-broadband:
+      amount: 0.375
+      expression: 1*3/8
+processor:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 2.0
+      expression: 2*3/3
+    microcrystalline-component:
+      amount: 2.0
+      expression: 2*3/3
+  outputs:
+    processor:
+      amount: 1.0
+      expression: 1*3/3
+casimir-crystal:
+  device: df-recomposing-assembler
+  inputs:
+    graphene:
+      amount: 1.5
+      expression: 2*3/4
+    hydrogen:
+      amount: 9.0
+      expression: 12*3/4
+    titanium-crystal:
+      amount: 0.75
+      expression: 1*3/4
+  outputs:
+    casimir-crystal:
+      amount: 0.75
+      expression: 1*3/4
+particle-container:
+  device: df-recomposing-assembler
+  inputs:
+    copper-ingot:
+      amount: 1.5
+      expression: 2*3/4
+    electromagnetic-turbine:
+      amount: 1.5
+      expression: 2*3/4
+    graphene:
+      amount: 1.5
+      expression: 2*3/4
+  outputs:
+    particle-container:
+      amount: 0.75
+      expression: 1*3/4
+deuterium:
+  device: miniature-particle-collider
+  inputs:
+    hydrogen:
+      amount: 4.0
+      expression: 10*1/2.5
+  outputs:
+    deuterium:
+      amount: 2.0
+      expression: 5*1/2.5
+solar-sail:
+  device: df-recomposing-assembler
+  inputs:
+    graphene:
+      amount: 0.75
+      expression: 1*3/4
+    photon-combiner:
+      amount: 0.75
+      expression: 1*3/4
+  outputs:
+    solar-sail:
+      amount: 1.5
+      expression: 2*3/4
+frame-material:
+  device: df-recomposing-assembler
+  inputs:
+    carbon-nanotube:
+      amount: 2.0
+      expression: 4*3/6
+    high-purity-silicon:
+      amount: 0.5
+      expression: 1*3/6
+    titanium-alloy:
+      amount: 0.5
+      expression: 1*3/6
+  outputs:
+    frame-material:
+      amount: 0.5
+      expression: 1*3/6
+dyson-sphere-component:
+  device: df-recomposing-assembler
+  inputs:
+    frame-material:
+      amount: 1.125
+      expression: 3*3/8
+    processor:
+      amount: 1.125
+      expression: 3*3/8
+    solar-sail:
+      amount: 1.125
+      expression: 3*3/8
+  outputs:
+    dyson-sphere-component:
+      amount: 0.375
+      expression: 1*3/8
+small-carrier-rocket:
+  device: df-recomposing-assembler
+  inputs:
+    deuteron-fuel-rod:
+      amount: 2.0
+      expression: 4*3/6
+    dyson-sphere-component:
+      amount: 1.0
+      expression: 2*3/6
+    quantum-chip:
+      amount: 1.0
+      expression: 2*3/6
+  outputs:
+    small-carrier-rocket:
+      amount: 0.5
+      expression: 1*3/6
+df-antimatter-capsule:
+  device: df-recomposing-assembler
+  inputs:
+    antimatter:
+      amount: 15.0
+      expression: 10*3/2
+    df-plasma-capsule:
+      amount: 1.5
+      expression: 1*3/2
+    hydrogen:
+      amount: 15.0
+      expression: 10*3/2
+    particle-container:
+      amount: 1.5
+      expression: 1*3/2
+  outputs:
+    df-antimatter-capsule:
+      amount: 1.5
+      expression: 1*3/2
+df-high-explosive-shell-set:
+  device: df-recomposing-assembler
+  inputs:
+    df-explosive-unit:
+      amount: 2.0
+      expression: 2*3/3
+    df-shell-set:
+      amount: 1.0
+      expression: 1*3/3
+    titanium-ingot:
+      amount: 6.0
+      expression: 6*3/3
+  outputs:
+    df-high-explosive-shell-set:
+      amount: 1.0
+      expression: 1*3/3
+photon-combiner:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 1.0
+      expression: 1*3/3
+    prism:
+      amount: 2.0
+      expression: 2*3/3
+  outputs:
+    photon-combiner:
+      amount: 1.0
+      expression: 1*3/3
+microcrystalline-component:
+  device: df-recomposing-assembler
+  inputs:
+    copper-ingot:
+      amount: 1.5
+      expression: 1*3/2
+    high-purity-silicon:
+      amount: 3.0
+      expression: 2*3/2
+  outputs:
+    microcrystalline-component:
+      amount: 1.5
+      expression: 1*3/2
+quantum-chip:
+  device: df-recomposing-assembler
+  inputs:
+    plane-filter:
+      amount: 1.0
+      expression: 2*3/6
+    processor:
+      amount: 1.0
+      expression: 2*3/6
+  outputs:
+    quantum-chip:
+      amount: 0.5
+      expression: 1*3/6
+plane-filter:
+  device: df-recomposing-assembler
+  inputs:
+    casimir-crystal:
+      amount: 0.25
+      expression: 1*3/12
+    titanium-glass:
+      amount: 0.5
+      expression: 2*3/12
+  outputs:
+    plane-filter:
+      amount: 0.25
+      expression: 1*3/12
+annihilation-constraint-sphere:
+  device: df-recomposing-assembler
+  inputs:
+    particle-container:
+      amount: 0.15
+      expression: 1*3/20
+    processor:
+      amount: 0.15
+      expression: 1*3/20
+  outputs:
+    annihilation-constraint-sphere:
+      amount: 0.15
+      expression: 1*3/20
+hydrogen-fuel-rod:
+  device: df-recomposing-assembler
+  inputs:
+    hydrogen:
+      amount: 5.0
+      expression: 10*3/6
+    titanium-ingot:
+      amount: 0.5
+      expression: 1*3/6
+  outputs:
+    hydrogen-fuel-rod:
+      amount: 1.0
+      expression: 2*3/6
+deuteron-fuel-rod:
+  device: df-recomposing-assembler
+  inputs:
+    deuterium:
+      amount: 5.0
+      expression: 20*3/12
+    super-magnetic-ring:
+      amount: 0.25
+      expression: 1*3/12
+    titanium-alloy:
+      amount: 0.25
+      expression: 1*3/12
+  outputs:
+    deuteron-fuel-rod:
+      amount: 0.5
+      expression: 2*3/12
+antimatter-fuel-rod:
+  device: df-recomposing-assembler
+  inputs:
+    annihilation-constraint-sphere:
+      amount: 0.125
+      expression: 1*3/24
+    antimatter:
+      amount: 1.5
+      expression: 12*3/24
+    hydrogen:
+      amount: 1.5
+      expression: 12*3/24
+    titanium-alloy:
+      amount: 0.125
+      expression: 1*3/24
+  outputs:
+    antimatter-fuel-rod:
+      amount: 0.25
+      expression: 2*3/24
+df-strange-annihilation-fuel-rod:
+  device: df-recomposing-assembler
+  inputs:
+    antimatter-fuel-rod:
+      amount: 0.75
+      expression: 8*3/32
+    df-core-element:
+      amount: 0.09375
+      expression: 1*3/32
+    frame-material:
+      amount: 0.09375
+      expression: 1*3/32
+    strange-matter:
+      amount: 0.1875
+      expression: 2*3/32
+  outputs:
+    df-strange-annihilation-fuel-rod:
+      amount: 0.09375
+      expression: 1*3/32
+df-jamming-capsule:
+  device: df-recomposing-assembler
+  inputs:
+    electromagnetic-turbine:
+      amount: 1.5
+      expression: 1*3/2
+    hydrogen:
+      amount: 4.5
+      expression: 3*3/2
+    plasma-exciter:
+      amount: 1.5
+      expression: 1*3/2
+  outputs:
+    df-jamming-capsule:
+      amount: 1.5
+      expression: 1*3/2
+df-crystal-shell-set:
+  device: df-recomposing-assembler
+  inputs:
+    df-crystal-explosive-unit:
+      amount: 1.0
+      expression: 2*3/6
+    df-high-explosive-shell-set:
+      amount: 0.5
+      expression: 1*3/6
+    titanium-alloy:
+      amount: 1.5
+      expression: 3*3/6
+  outputs:
+    df-crystal-shell-set:
+      amount: 0.5
+      expression: 1*3/6
+df-prototype:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 3.0
+      expression: 2*3/2
+    df-engine:
+      amount: 1.5
+      expression: 1*3/2
+    iron-ingot:
+      amount: 4.5
+      expression: 3*3/2
+    plasma-exciter:
+      amount: 1.5
+      expression: 1*3/2
+  outputs:
+    df-prototype:
+      amount: 1.5
+      expression: 1*3/2
+df-precision-drone:
+  device: df-recomposing-assembler
+  inputs:
+    circuit-board:
+      amount: 1.5
+      expression: 2*3/4
+    df-prototype:
+      amount: 0.75
+      expression: 1*3/4
+    electromagnetic-turbine:
+      amount: 0.75
+      expression: 1*3/4
+    photon-combiner:
+      amount: 1.5
+      expression: 2*3/4
+  outputs:
+    df-precision-drone:
+      amount: 0.75
+      expression: 1*3/4
+df-attack-drone:
+  device: df-recomposing-assembler
+  inputs:
+    df-prototype:
+      amount: 0.75
+      expression: 1*3/4
+    electromagnetic-turbine:
+      amount: 0.75
+      expression: 1*3/4
+    particle-container:
+      amount: 0.75
+      expression: 1*3/4
+    processor:
+      amount: 0.75
+      expression: 1*3/4
+  outputs:
+    df-attack-drone:
+      amount: 0.75
+      expression: 1*3/4
+df-corvette:
+  device: df-recomposing-assembler
+  inputs:
+    particle-container:
+      amount: 1.8
+      expression: 3*3/5
+    processor:
+      amount: 1.2
+      expression: 2*3/5
+    reinforced-thruster:
+      amount: 0.6
+      expression: 1*3/5
+    titanium-alloy:
+      amount: 3.0
+      expression: 5*3/5
+  outputs:
+    df-corvette:
+      amount: 0.6
+      expression: 1*3/5
+df-destroyer:
+  device: df-recomposing-assembler
+  inputs:
+    frame-material:
+      amount: 7.5
+      expression: 20*3/8
+    processor:
+      amount: 1.5
+      expression: 4*3/8
+    reinforced-thruster:
+      amount: 1.5
+      expression: 4*3/8
+    strange-matter:
+      amount: 0.375
+      expression: 1*3/8
+  outputs:
+    df-destroyer:
+      amount: 0.375
+      expression: 1*3/8
+space-warper:
+  device: df-recomposing-assembler
+  inputs:
+    graviton-lens:
+      amount: 0.3
+      expression: 1*3/10
+  outputs:
+    space-warper:
+      amount: 0.3
+      expression: 1*3/10
+space-warper-advanced:
+  device: df-recomposing-assembler
+  inputs:
+    gravity-matrix:
+      amount: 0.3
+      expression: 1*3/10
+  outputs:
+    space-warper:
+      amount: 2.4
+      expression: 8*3/10
+mass-energy-storage:
+  device: miniature-particle-collider
+  inputs:
+    critical-photon:
+      amount: 1.0
+      expression: 2*1/2
+  outputs:
+    antimatter:
+      amount: 1.0
+      expression: 2*1/2
+    hydrogen:
+      amount: 1.0
+      expression: 2*1/2
+df-suppressing-capsule:
+  device: df-recomposing-assembler
+  inputs:
+    df-jamming-capsule:
+      amount: 0.75
+      expression: 2*3/8
+    super-magnetic-ring:
+      amount: 0.375
+      expression: 1*3/8
+    titanium-glass:
+      amount: 0.75
+      expression: 2*3/8
+  outputs:
+    df-suppressing-capsule:
+      amount: 0.75
+      expression: 2*3/8
+foundation:
+  device: df-recomposing-assembler
+  inputs:
+    steel:
+      amount: 3.0
+      expression: 1*3/1
+    stone-brick:
+      amount: 9.0
+      expression: 3*3/1
+  outputs:
+    foundation:
+      amount: 3.0
+      expression: 1*3/1
+electromagnetic-matrix:
+  device: df-self-evolution-lab
+  inputs:
+    circuit-board:
+      amount: 1.0
+      expression: 1*3/3
+    magnetic-coil:
+      amount: 1.0
+      expression: 1*3/3
+  outputs:
+    electromagnetic-matrix:
+      amount: 1.0
+      expression: 1*3/3
+energy-matrix:
+  device: df-self-evolution-lab
+  inputs:
+    energetic-graphite:
+      amount: 1.0
+      expression: 2*3/6
+    hydrogen:
+      amount: 1.0
+      expression: 2*3/6
+  outputs:
+    energy-matrix:
+      amount: 0.5
+      expression: 1*3/6
+structure-matrix:
+  device: df-self-evolution-lab
+  inputs:
+    diamond:
+      amount: 0.375
+      expression: 1*3/8
+    titanium-crystal:
+      amount: 0.375
+      expression: 1*3/8
+  outputs:
+    structure-matrix:
+      amount: 0.375
+      expression: 1*3/8
+information-matrix:
+  device: df-self-evolution-lab
+  inputs:
+    particle-broadband:
+      amount: 0.3
+      expression: 1*3/10
+    processor:
+      amount: 0.6
+      expression: 2*3/10
+  outputs:
+    information-matrix:
+      amount: 0.3
+      expression: 1*3/10
+gravity-matrix:
+  device: df-self-evolution-lab
+  inputs:
+    graviton-lens:
+      amount: 0.125
+      expression: 1*3/24
+    quantum-chip:
+      amount: 0.125
+      expression: 1*3/24
+  outputs:
+    gravity-matrix:
+      amount: 0.25
+      expression: 2*3/24
+universe-matrix:
+  device: df-self-evolution-lab
+  inputs:
+    antimatter:
+      amount: 0.2
+      expression: 1*3/15
+    electromagnetic-matrix:
+      amount: 0.2
+      expression: 1*3/15
+    energy-matrix:
+      amount: 0.2
+      expression: 1*3/15
+    gravity-matrix:
+      amount: 0.2
+      expression: 1*3/15
+    information-matrix:
+      amount: 0.2
+      expression: 1*3/15
+    structure-matrix:
+      amount: 0.2
+      expression: 1*3/15
+  outputs:
+    universe-matrix:
+      amount: 0.2
+      expression: 1*3/15
+applied-superconductor:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    applied-superconductor:
+      amount: 10800.0
+      expression: 3600*3/1
+artificial-star-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    gravity-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    artificial-star-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+automatic-metallurgy:
+  device: df-self-evolution-lab
+  inputs:
+    circuit-board:
+      amount: 60.0
+      expression: 20*3/1
+    magnetic-coil:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    automatic-metallurgy:
+      amount: 10800.0
+      expression: 3600*3/1
+basic-assembling-processes:
+  device: df-self-evolution-lab
+  inputs:
+    circuit-board:
+      amount: 60.0
+      expression: 20*3/1
+    gear:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    basic-assembling-processes:
+      amount: 10800.0
+      expression: 3600*3/1
+holo-beacon-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 540.0
+      expression: 180*3/1
+  outputs:
+    holo-beacon-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-dark-fog-lens-tech:
+  device: df-self-evolution-lab
+  inputs:
+    df-dark-fog-matrix:
+      amount: 360.0
+      expression: 120*3/1
+  outputs:
+    df-dark-fog-lens-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+basic-chemical-engineering:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    basic-chemical-engineering:
+      amount: 10800.0
+      expression: 3600*3/1
+basic-logistics-system:
+  device: df-self-evolution-lab
+  inputs:
+    circuit-board:
+      amount: 60.0
+      expression: 20*3/1
+    gear:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    basic-logistics-system:
+      amount: 10800.0
+      expression: 3600*3/1
+casimir-crystal-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    casimir-crystal-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+controlled-annihilation-reaction:
+  device: df-self-evolution-lab
+  inputs:
+    energy-matrix:
+      amount: 72.0
+      expression: 24*3/1
+    gravity-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    controlled-annihilation-reaction:
+      amount: 10800.0
+      expression: 3600*3/1
+crystal-smelting:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    crystal-smelting:
+      amount: 10800.0
+      expression: 3600*3/1
+deuterium-fractionation-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 90.0
+      expression: 30*3/1
+  outputs:
+    deuterium-fractionation-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+df-antimatter-capsule-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    gravity-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    information-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-antimatter-capsule-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-attack-drone-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-attack-drone-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-battlefield-analysis-base-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-battlefield-analysis-base-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combustible-unit-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-combustible-unit-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-corvette-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-corvette-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-crystal-explosive-unit-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-crystal-explosive-unit-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-crystal-shell-set-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-crystal-shell-set-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-destroyer-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    gravity-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-destroyer-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-digital-analog-computation:
+  device: df-self-evolution-lab
+  inputs:
+    df-dark-fog-matrix:
+      amount: 360.0
+      expression: 120*3/1
+  outputs:
+    df-digital-analog-computation:
+      amount: 10800.0
+      expression: 3600*3/1
+df-engine-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-engine-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-explosive-unit-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-explosive-unit-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-gravity-missile-set-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    gravity-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-gravity-missile-set-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-high-density-controlled-annihilation:
+  device: df-self-evolution-lab
+  inputs:
+    df-dark-fog-matrix:
+      amount: 360.0
+      expression: 120*3/1
+  outputs:
+    df-high-density-controlled-annihilation:
+      amount: 10800.0
+      expression: 3600*3/1
+df-high-explosive-shell-set-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-high-explosive-shell-set-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-implosion-cannon-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-implosion-cannon-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-jammer-tower-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-jammer-tower-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-matter-recombination:
+  device: df-self-evolution-lab
+  inputs:
+    df-dark-fog-matrix:
+      amount: 360.0
+      expression: 120*3/1
+  outputs:
+    df-matter-recombination:
+      amount: 10800.0
+      expression: 3600*3/1
+df-missile-turret-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-missile-turret-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-negentropy-recursion:
+  device: df-self-evolution-lab
+  inputs:
+    df-dark-fog-matrix:
+      amount: 360.0
+      expression: 120*3/1
+  outputs:
+    df-negentropy-recursion:
+      amount: 10800.0
+      expression: 3600*3/1
+df-planetary-defense-system:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    df-planetary-defense-system:
+      amount: 10800.0
+      expression: 3600*3/1
+df-plasma-turret-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    df-plasma-turret-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-precision-drone-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-precision-drone-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-prototype-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-prototype-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-signal-tower-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-signal-tower-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-superalloy-ammo-box-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 15.0
+      expression: 5*3/1
+  outputs:
+    df-superalloy-ammo-box-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-supersonic-missile-set-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 9.0
+      expression: 3*3/1
+  outputs:
+    df-supersonic-missile-set-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-suppressing-capsule-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-suppressing-capsule-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-titanium-ammo-box-tech:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    df-titanium-ammo-box-tech:
+      amount: 10800.0
+      expression: 3600*3/1
+df-weapon-system:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-weapon-system:
+      amount: 10800.0
+      expression: 3600*3/1
+dirac-inversion-mechanism:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    gravity-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    structure-matrix:
+      amount: 15.0
+      expression: 5*3/1
+  outputs:
+    dirac-inversion-mechanism:
+      amount: 10800.0
+      expression: 3600*3/1
+distribution-logistics-system:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    distribution-logistics-system:
+      amount: 10800.0
+      expression: 3600*3/1
+dyson-sphere-stress-system-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    gravity-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    information-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    dyson-sphere-stress-system-1:
+      amount: 10800.0
+      expression: 3600*3/1
+electromagnetic-drive:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    electromagnetic-drive:
+      amount: 10800.0
+      expression: 3600*3/1
+electromagnetic-matrix-technology:
+  device: df-self-evolution-lab
+  inputs:
+    circuit-board:
+      amount: 60.0
+      expression: 20*3/1
+    magnetic-coil:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    electromagnetic-matrix-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+electromagnetism:
+  device: df-self-evolution-lab
+  inputs:
+    magnetic-coil:
+      amount: 90.0
+      expression: 30*3/1
+  outputs:
+    electromagnetism:
+      amount: 10800.0
+      expression: 3600*3/1
+energy-matrix-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    energy-matrix-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+energy-storage:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    energy-storage:
+      amount: 10800.0
+      expression: 3600*3/1
+environment-modification:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    environment-modification:
+      amount: 10800.0
+      expression: 3600*3/1
+fluid-storage-encapsulation:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    fluid-storage-encapsulation:
+      amount: 10800.0
+      expression: 3600*3/1
+gas-giants-exploitation:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    gas-giants-exploitation:
+      amount: 10800.0
+      expression: 3600*3/1
+geothermal-extraction:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    geothermal-extraction:
+      amount: 10800.0
+      expression: 3600*3/1
+gravitational-wave-refraction:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    gravitational-wave-refraction:
+      amount: 10800.0
+      expression: 3600*3/1
+gravity-matrix-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    gravity-matrix-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+high-efficiency-logistics-system:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 15.0
+      expression: 5*3/1
+  outputs:
+    high-efficiency-logistics-system:
+      amount: 10800.0
+      expression: 3600*3/1
+high-efficiency-plasma-control:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    high-efficiency-plasma-control:
+      amount: 10800.0
+      expression: 3600*3/1
+high-speed-assembling-processes:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    high-speed-assembling-processes:
+      amount: 10800.0
+      expression: 3600*3/1
+high-strength-crystal:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    high-strength-crystal:
+      amount: 10800.0
+      expression: 3600*3/1
+high-strength-glass:
+  device: df-self-evolution-lab
+  inputs:
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    high-strength-glass:
+      amount: 10800.0
+      expression: 3600*3/1
+high-strength-lightweight-structure:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    high-strength-lightweight-structure:
+      amount: 10800.0
+      expression: 3600*3/1
+high-strength-material:
+  device: df-self-evolution-lab
+  inputs:
+    energy-matrix:
+      amount: 48.0
+      expression: 16*3/1
+    structure-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    high-strength-material:
+      amount: 10800.0
+      expression: 3600*3/1
+high-strength-titanium-alloy:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    high-strength-titanium-alloy:
+      amount: 10800.0
+      expression: 3600*3/1
+hydrogen-fuel-rod-technology:
+  device: df-self-evolution-lab
+  inputs:
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    hydrogen-fuel-rod-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+improved-logistics-system:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    improved-logistics-system:
+      amount: 10800.0
+      expression: 3600*3/1
+information-matrix-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    information-matrix-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+integrated-logistics-system:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 3.0
+      expression: 1*3/1
+  outputs:
+    integrated-logistics-system:
+      amount: 10800.0
+      expression: 3600*3/1
+interstellar-logistics-system:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    interstellar-logistics-system:
+      amount: 10800.0
+      expression: 3600*3/1
+interstellar-power-transmission:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    interstellar-power-transmission:
+      amount: 10800.0
+      expression: 3600*3/1
+magnetic-levitation-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 15.0
+      expression: 5*3/1
+  outputs:
+    magnetic-levitation-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+magnetic-particle-trap:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    magnetic-particle-trap:
+      amount: 10800.0
+      expression: 3600*3/1
+mesoscopic-quantum-entanglement:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    mesoscopic-quantum-entanglement:
+      amount: 10800.0
+      expression: 3600*3/1
+mini-fusion-power-generation:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 15.0
+      expression: 5*3/1
+  outputs:
+    mini-fusion-power-generation:
+      amount: 10800.0
+      expression: 3600*3/1
+miniature-particle-collider-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    miniature-particle-collider-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+mission-completed:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    mission-completed:
+      amount: 10800.0
+      expression: 3600*3/1
+particle-control-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 48.0
+      expression: 16*3/1
+    energy-matrix:
+      amount: 48.0
+      expression: 16*3/1
+    structure-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    particle-control-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+photon-frequency-conversion:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    photon-frequency-conversion:
+      amount: 10800.0
+      expression: 3600*3/1
+photon-spotlight-mining-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    gravity-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    photon-spotlight-mining-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+plane-filter-smelting-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    plane-filter-smelting-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+planetary-ionosphere-utilization:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    gravity-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    planetary-ionosphere-utilization:
+      amount: 10800.0
+      expression: 3600*3/1
+planetary-logistics-system:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    planetary-logistics-system:
+      amount: 10800.0
+      expression: 3600*3/1
+plasma-extract-refining:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    plasma-extract-refining:
+      amount: 10800.0
+      expression: 3600*3/1
+polymer-chemical-engineering:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    polymer-chemical-engineering:
+      amount: 10800.0
+      expression: 3600*3/1
+processor-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    processor-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+proliferator-1-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    proliferator-1-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+proliferator-2-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 48.0
+      expression: 16*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    proliferator-2-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+proliferator-3-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 24.0
+      expression: 8*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    proliferator-3-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+quantum-chip-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    quantum-chip-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+quantum-printing-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    quantum-printing-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+ray-receiver-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    ray-receiver-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+reforming-refine-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    reforming-refine-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+reinforced-thruster-technology:
+  device: df-self-evolution-lab
+  inputs:
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    reinforced-thruster-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+satellite-power-distribution-system:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    satellite-power-distribution-system:
+      amount: 10800.0
+      expression: 3600*3/1
+semiconductor-material:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 120.0
+      expression: 40*3/1
+  outputs:
+    semiconductor-material:
+      amount: 10800.0
+      expression: 3600*3/1
+smelting-purification:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    smelting-purification:
+      amount: 10800.0
+      expression: 3600*3/1
+solar-collection:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 120.0
+      expression: 40*3/1
+  outputs:
+    solar-collection:
+      amount: 10800.0
+      expression: 3600*3/1
+solar-sail-orbit-system:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    solar-sail-orbit-system:
+      amount: 10800.0
+      expression: 3600*3/1
+steel-smelting:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    steel-smelting:
+      amount: 10800.0
+      expression: 3600*3/1
+strange-matter-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    strange-matter-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+structure-matrix-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    structure-matrix-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+super-magnetic-field-generator:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 15.0
+      expression: 5*3/1
+  outputs:
+    super-magnetic-field-generator:
+      amount: 10800.0
+      expression: 3600*3/1
+thermal-power:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    thermal-power:
+      amount: 10800.0
+      expression: 3600*3/1
+thruster-technology:
+  device: df-self-evolution-lab
+  inputs:
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    thruster-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+titanium-smelting:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    titanium-smelting:
+      amount: 10800.0
+      expression: 3600*3/1
+universe-matrix-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    gravity-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    universe-matrix-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+vertical-launching-silo-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    vertical-launching-silo-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+wave-function-interference:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    wave-function-interference:
+      amount: 10800.0
+      expression: 3600*3/1
+x-ray-cracking-technology:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    x-ray-cracking-technology:
+      amount: 10800.0
+      expression: 3600*3/1
+communication-control-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 120.0
+      expression: 40*3/1
+  outputs:
+    communication-control-1:
+      amount: 10800.0
+      expression: 3600*3/1
+communication-control-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    communication-control-2:
+      amount: 10800.0
+      expression: 3600*3/1
+communication-control-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    communication-control-3:
+      amount: 10800.0
+      expression: 3600*3/1
+communication-control-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    communication-control-4:
+      amount: 10800.0
+      expression: 3600*3/1
+communication-control-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    communication-control-5:
+      amount: 10800.0
+      expression: 3600*3/1
+communication-control-6:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    energy-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    gravity-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    information-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    structure-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    communication-control-6:
+      amount: 10800.0
+      expression: 3600*3/1
+communication-control-7:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    communication-control-7:
+      amount: 10800.0
+      expression: 3600*3/1
+df-auto-reconstruction-marking-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 120.0
+      expression: 40*3/1
+  outputs:
+    df-auto-reconstruction-marking-1:
+      amount: 10800.0
+      expression: 3600*3/1
+df-auto-reconstruction-marking-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-auto-reconstruction-marking-2:
+      amount: 10800.0
+      expression: 3600*3/1
+df-auto-reconstruction-marking-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-auto-reconstruction-marking-3:
+      amount: 10800.0
+      expression: 3600*3/1
+df-auto-reconstruction-marking-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    df-auto-reconstruction-marking-4:
+      amount: 10800.0
+      expression: 3600*3/1
+df-auto-reconstruction-marking-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 24.0
+      expression: 8*3/1
+    energy-matrix:
+      amount: 24.0
+      expression: 8*3/1
+    gravity-matrix:
+      amount: 24.0
+      expression: 8*3/1
+    information-matrix:
+      amount: 24.0
+      expression: 8*3/1
+    structure-matrix:
+      amount: 24.0
+      expression: 8*3/1
+  outputs:
+    df-auto-reconstruction-marking-5:
+      amount: 10800.0
+      expression: 3600*3/1
+df-auto-reconstruction-marking-6:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 24.0
+      expression: 8*3/1
+  outputs:
+    df-auto-reconstruction-marking-6:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combat-drone-attack-speed-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-combat-drone-attack-speed-1:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combat-drone-attack-speed-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-combat-drone-attack-speed-2:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combat-drone-attack-speed-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-combat-drone-attack-speed-3:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combat-drone-attack-speed-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    gravity-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-combat-drone-attack-speed-4:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combat-drone-attack-speed-5:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    df-combat-drone-attack-speed-5:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combat-drone-damage-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-combat-drone-damage-1:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combat-drone-damage-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-combat-drone-damage-2:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combat-drone-damage-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    df-combat-drone-damage-3:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combat-drone-damage-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    energy-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    gravity-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    information-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    structure-matrix:
+      amount: 15.0
+      expression: 5*3/1
+  outputs:
+    df-combat-drone-damage-4:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combat-drone-damage-5:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    df-combat-drone-damage-5:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combat-drone-durability-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-combat-drone-durability-1:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combat-drone-durability-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-combat-drone-durability-2:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combat-drone-durability-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    df-combat-drone-durability-3:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combat-drone-durability-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    gravity-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-combat-drone-durability-4:
+      amount: 10800.0
+      expression: 3600*3/1
+df-combat-drone-durability-5:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    df-combat-drone-durability-5:
+      amount: 10800.0
+      expression: 3600*3/1
+df-em-weapon-strength-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-em-weapon-strength-1:
+      amount: 10800.0
+      expression: 3600*3/1
+df-em-weapon-strength-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-em-weapon-strength-2:
+      amount: 10800.0
+      expression: 3600*3/1
+df-em-weapon-strength-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-em-weapon-strength-3:
+      amount: 10800.0
+      expression: 3600*3/1
+df-em-weapon-strength-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    df-em-weapon-strength-4:
+      amount: 10800.0
+      expression: 3600*3/1
+df-em-weapon-strength-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    energy-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    gravity-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    information-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    structure-matrix:
+      amount: 15.0
+      expression: 5*3/1
+  outputs:
+    df-em-weapon-strength-5:
+      amount: 10800.0
+      expression: 3600*3/1
+df-em-weapon-strength-6:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    df-em-weapon-strength-6:
+      amount: 10800.0
+      expression: 3600*3/1
+df-energy-shield-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 120.0
+      expression: 40*3/1
+  outputs:
+    df-energy-shield-1:
+      amount: 10800.0
+      expression: 3600*3/1
+df-energy-shield-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-energy-shield-2:
+      amount: 10800.0
+      expression: 3600*3/1
+df-energy-shield-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    energy-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    structure-matrix:
+      amount: 15.0
+      expression: 5*3/1
+  outputs:
+    df-energy-shield-3:
+      amount: 10800.0
+      expression: 3600*3/1
+df-energy-shield-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    df-energy-shield-4:
+      amount: 10800.0
+      expression: 3600*3/1
+df-energy-shield-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    energy-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    gravity-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    information-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    structure-matrix:
+      amount: 15.0
+      expression: 5*3/1
+  outputs:
+    df-energy-shield-5:
+      amount: 10800.0
+      expression: 3600*3/1
+df-energy-shield-6:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    df-energy-shield-6:
+      amount: 10800.0
+      expression: 3600*3/1
+df-energy-shield-7:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    df-energy-shield-7:
+      amount: 10800.0
+      expression: 3600*3/1
+df-energy-weapon-damage-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-energy-weapon-damage-1:
+      amount: 10800.0
+      expression: 3600*3/1
+df-energy-weapon-damage-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-energy-weapon-damage-2:
+      amount: 10800.0
+      expression: 3600*3/1
+df-energy-weapon-damage-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-energy-weapon-damage-3:
+      amount: 10800.0
+      expression: 3600*3/1
+df-energy-weapon-damage-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    df-energy-weapon-damage-4:
+      amount: 10800.0
+      expression: 3600*3/1
+df-energy-weapon-damage-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    energy-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    gravity-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    information-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    structure-matrix:
+      amount: 15.0
+      expression: 5*3/1
+  outputs:
+    df-energy-weapon-damage-5:
+      amount: 10800.0
+      expression: 3600*3/1
+df-energy-weapon-damage-6:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    df-energy-weapon-damage-6:
+      amount: 10800.0
+      expression: 3600*3/1
+df-enhanced-structure-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-enhanced-structure-1:
+      amount: 10800.0
+      expression: 3600*3/1
+df-enhanced-structure-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-enhanced-structure-2:
+      amount: 10800.0
+      expression: 3600*3/1
+df-enhanced-structure-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-enhanced-structure-3:
+      amount: 10800.0
+      expression: 3600*3/1
+df-enhanced-structure-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-enhanced-structure-4:
+      amount: 10800.0
+      expression: 3600*3/1
+df-enhanced-structure-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    gravity-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    df-enhanced-structure-5:
+      amount: 10800.0
+      expression: 3600*3/1
+df-enhanced-structure-6:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    df-enhanced-structure-6:
+      amount: 10800.0
+      expression: 3600*3/1
+df-explosive-weapon-damage-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-explosive-weapon-damage-1:
+      amount: 10800.0
+      expression: 3600*3/1
+df-explosive-weapon-damage-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-explosive-weapon-damage-2:
+      amount: 10800.0
+      expression: 3600*3/1
+df-explosive-weapon-damage-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-explosive-weapon-damage-3:
+      amount: 10800.0
+      expression: 3600*3/1
+df-explosive-weapon-damage-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    df-explosive-weapon-damage-4:
+      amount: 10800.0
+      expression: 3600*3/1
+df-explosive-weapon-damage-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    energy-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    gravity-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    information-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    structure-matrix:
+      amount: 15.0
+      expression: 5*3/1
+  outputs:
+    df-explosive-weapon-damage-5:
+      amount: 10800.0
+      expression: 3600*3/1
+df-explosive-weapon-damage-6:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    df-explosive-weapon-damage-6:
+      amount: 10800.0
+      expression: 3600*3/1
+df-ground-squadron-expansion-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-ground-squadron-expansion-1:
+      amount: 10800.0
+      expression: 3600*3/1
+df-ground-squadron-expansion-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-ground-squadron-expansion-2:
+      amount: 10800.0
+      expression: 3600*3/1
+df-ground-squadron-expansion-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    information-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-ground-squadron-expansion-3:
+      amount: 10800.0
+      expression: 3600*3/1
+df-ground-squadron-expansion-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    information-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-ground-squadron-expansion-4:
+      amount: 10800.0
+      expression: 3600*3/1
+df-ground-squadron-expansion-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    gravity-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    information-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-ground-squadron-expansion-5:
+      amount: 10800.0
+      expression: 3600*3/1
+df-ground-squadron-expansion-6:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-ground-squadron-expansion-6:
+      amount: 10800.0
+      expression: 3600*3/1
+df-ground-squadron-expansion-7:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-ground-squadron-expansion-7:
+      amount: 10800.0
+      expression: 3600*3/1
+df-kinetic-weapon-damage-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-kinetic-weapon-damage-1:
+      amount: 10800.0
+      expression: 3600*3/1
+df-kinetic-weapon-damage-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-kinetic-weapon-damage-2:
+      amount: 10800.0
+      expression: 3600*3/1
+df-kinetic-weapon-damage-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-kinetic-weapon-damage-3:
+      amount: 10800.0
+      expression: 3600*3/1
+df-kinetic-weapon-damage-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    df-kinetic-weapon-damage-4:
+      amount: 10800.0
+      expression: 3600*3/1
+df-kinetic-weapon-damage-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    energy-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    gravity-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    information-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    structure-matrix:
+      amount: 15.0
+      expression: 5*3/1
+  outputs:
+    df-kinetic-weapon-damage-5:
+      amount: 10800.0
+      expression: 3600*3/1
+df-kinetic-weapon-damage-6:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    df-kinetic-weapon-damage-6:
+      amount: 10800.0
+      expression: 3600*3/1
+df-planetary-shield-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    energy-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    structure-matrix:
+      amount: 15.0
+      expression: 5*3/1
+  outputs:
+    df-planetary-shield-1:
+      amount: 10800.0
+      expression: 3600*3/1
+df-planetary-shield-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    energy-matrix:
+      amount: 15.0
+      expression: 5*3/1
+    structure-matrix:
+      amount: 15.0
+      expression: 5*3/1
+  outputs:
+    df-planetary-shield-2:
+      amount: 10800.0
+      expression: 3600*3/1
+df-planetary-shield-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    df-planetary-shield-3:
+      amount: 10800.0
+      expression: 3600*3/1
+df-planetary-shield-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    gravity-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-planetary-shield-4:
+      amount: 10800.0
+      expression: 3600*3/1
+df-planetary-shield-5:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    df-planetary-shield-5:
+      amount: 10800.0
+      expression: 3600*3/1
+df-space-fleet-expansion-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-space-fleet-expansion-1:
+      amount: 10800.0
+      expression: 3600*3/1
+df-space-fleet-expansion-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    information-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    df-space-fleet-expansion-2:
+      amount: 10800.0
+      expression: 3600*3/1
+df-space-fleet-expansion-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 45.0
+      expression: 15*3/1
+    energy-matrix:
+      amount: 45.0
+      expression: 15*3/1
+    information-matrix:
+      amount: 45.0
+      expression: 15*3/1
+    structure-matrix:
+      amount: 45.0
+      expression: 15*3/1
+  outputs:
+    df-space-fleet-expansion-3:
+      amount: 10800.0
+      expression: 3600*3/1
+df-space-fleet-expansion-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    gravity-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    information-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-space-fleet-expansion-4:
+      amount: 10800.0
+      expression: 3600*3/1
+df-space-fleet-expansion-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    gravity-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    information-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-space-fleet-expansion-5:
+      amount: 10800.0
+      expression: 3600*3/1
+df-space-fleet-expansion-6:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-space-fleet-expansion-6:
+      amount: 10800.0
+      expression: 3600*3/1
+df-space-fleet-expansion-7:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    df-space-fleet-expansion-7:
+      amount: 10800.0
+      expression: 3600*3/1
+distribution-range-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 120.0
+      expression: 40*3/1
+    energy-matrix:
+      amount: 120.0
+      expression: 40*3/1
+  outputs:
+    distribution-range-1:
+      amount: 10800.0
+      expression: 3600*3/1
+distribution-range-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    distribution-range-2:
+      amount: 10800.0
+      expression: 3600*3/1
+distribution-range-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    distribution-range-3:
+      amount: 10800.0
+      expression: 3600*3/1
+distribution-range-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    information-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    distribution-range-4:
+      amount: 10800.0
+      expression: 3600*3/1
+distribution-range-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    gravity-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    distribution-range-5:
+      amount: 10800.0
+      expression: 3600*3/1
+drive-engine-1:
+  device: df-self-evolution-lab
+  inputs:
+    coal:
+      amount: 90.0
+      expression: 30*3/1
+    df-engine:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    drive-engine-1:
+      amount: 10800.0
+      expression: 3600*3/1
+drive-engine-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    drive-engine-2:
+      amount: 10800.0
+      expression: 3600*3/1
+drive-engine-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    drive-engine-3:
+      amount: 10800.0
+      expression: 3600*3/1
+drive-engine-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    drive-engine-4:
+      amount: 10800.0
+      expression: 3600*3/1
+drive-engine-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    gravity-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    drive-engine-5:
+      amount: 10800.0
+      expression: 3600*3/1
+drive-engine-6:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    drive-engine-6:
+      amount: 10800.0
+      expression: 3600*3/1
+drone-engine-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 120.0
+      expression: 40*3/1
+  outputs:
+    drone-engine-1:
+      amount: 10800.0
+      expression: 3600*3/1
+drone-engine-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    drone-engine-2:
+      amount: 10800.0
+      expression: 3600*3/1
+drone-engine-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    drone-engine-3:
+      amount: 10800.0
+      expression: 3600*3/1
+drone-engine-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    drone-engine-4:
+      amount: 10800.0
+      expression: 3600*3/1
+drone-engine-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    energy-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    gravity-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    information-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    structure-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    drone-engine-5:
+      amount: 10800.0
+      expression: 3600*3/1
+drone-engine-6:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    drone-engine-6:
+      amount: 10800.0
+      expression: 3600*3/1
+energy-circuit-1:
+  device: df-self-evolution-lab
+  inputs:
+    coal:
+      amount: 90.0
+      expression: 30*3/1
+    energetic-graphite:
+      amount: 90.0
+      expression: 30*3/1
+    log:
+      amount: 90.0
+      expression: 30*3/1
+  outputs:
+    energy-circuit-1:
+      amount: 10800.0
+      expression: 3600*3/1
+energy-circuit-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    energy-circuit-2:
+      amount: 10800.0
+      expression: 3600*3/1
+energy-circuit-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    energy-circuit-3:
+      amount: 10800.0
+      expression: 3600*3/1
+energy-circuit-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    energy-circuit-4:
+      amount: 10800.0
+      expression: 3600*3/1
+energy-circuit-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    energy-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    gravity-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    information-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    structure-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    energy-circuit-5:
+      amount: 10800.0
+      expression: 3600*3/1
+energy-circuit-6:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    energy-circuit-6:
+      amount: 10800.0
+      expression: 3600*3/1
+inventory-capacity-1:
+  device: df-self-evolution-lab
+  inputs:
+    circuit-board:
+      amount: 180.0
+      expression: 60*3/1
+    steel:
+      amount: 180.0
+      expression: 60*3/1
+  outputs:
+    inventory-capacity-1:
+      amount: 10800.0
+      expression: 3600*3/1
+inventory-capacity-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    inventory-capacity-2:
+      amount: 10800.0
+      expression: 3600*3/1
+inventory-capacity-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    inventory-capacity-3:
+      amount: 10800.0
+      expression: 3600*3/1
+inventory-capacity-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    inventory-capacity-4:
+      amount: 10800.0
+      expression: 3600*3/1
+inventory-capacity-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    inventory-capacity-5:
+      amount: 10800.0
+      expression: 3600*3/1
+inventory-capacity-6:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    gravity-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    inventory-capacity-6:
+      amount: 10800.0
+      expression: 3600*3/1
+inventory-capacity-7:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    inventory-capacity-7:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-capacity-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 120.0
+      expression: 40*3/1
+    energy-matrix:
+      amount: 120.0
+      expression: 40*3/1
+    structure-matrix:
+      amount: 120.0
+      expression: 40*3/1
+  outputs:
+    logistics-carrier-capacity-1:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-capacity-12:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 9.0
+      expression: 3*3/1
+  outputs:
+    logistics-carrier-capacity-12:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-capacity-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    logistics-carrier-capacity-2:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-capacity-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    logistics-carrier-capacity-3:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-capacity-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    logistics-carrier-capacity-4:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-capacity-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    logistics-carrier-capacity-5:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-capacity-6:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    logistics-carrier-capacity-6:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-capacity-7:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 9.0
+      expression: 3*3/1
+    energy-matrix:
+      amount: 9.0
+      expression: 3*3/1
+    gravity-matrix:
+      amount: 9.0
+      expression: 3*3/1
+    information-matrix:
+      amount: 9.0
+      expression: 3*3/1
+    structure-matrix:
+      amount: 9.0
+      expression: 3*3/1
+  outputs:
+    logistics-carrier-capacity-7:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-capacity-8:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 9.0
+      expression: 3*3/1
+    energy-matrix:
+      amount: 9.0
+      expression: 3*3/1
+    gravity-matrix:
+      amount: 9.0
+      expression: 3*3/1
+    information-matrix:
+      amount: 9.0
+      expression: 3*3/1
+    structure-matrix:
+      amount: 9.0
+      expression: 3*3/1
+  outputs:
+    logistics-carrier-capacity-8:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-capacity-9:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 9.0
+      expression: 3*3/1
+  outputs:
+    logistics-carrier-capacity-9:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-engine-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 120.0
+      expression: 40*3/1
+    energy-matrix:
+      amount: 120.0
+      expression: 40*3/1
+    structure-matrix:
+      amount: 120.0
+      expression: 40*3/1
+  outputs:
+    logistics-carrier-engine-1:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-engine-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    logistics-carrier-engine-2:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-engine-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    logistics-carrier-engine-3:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-engine-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    logistics-carrier-engine-4:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-engine-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    gravity-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    logistics-carrier-engine-5:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-engine-6:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    energy-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    gravity-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    information-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    structure-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    logistics-carrier-engine-6:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-carrier-engine-7:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    logistics-carrier-engine-7:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-station-integrated-logistics-1:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 9.0
+      expression: 3*3/1
+  outputs:
+    logistics-station-integrated-logistics-1:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-station-integrated-logistics-2:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    logistics-station-integrated-logistics-2:
+      amount: 10800.0
+      expression: 3600*3/1
+logistics-station-integrated-logistics-3:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    logistics-station-integrated-logistics-3:
+      amount: 10800.0
+      expression: 3600*3/1
+mass-construction-1:
+  device: df-self-evolution-lab
+  inputs:
+    circuit-board:
+      amount: 90.0
+      expression: 30*3/1
+  outputs:
+    mass-construction-1:
+      amount: 10800.0
+      expression: 3600*3/1
+mass-construction-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 90.0
+      expression: 30*3/1
+  outputs:
+    mass-construction-2:
+      amount: 10800.0
+      expression: 3600*3/1
+mass-construction-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 90.0
+      expression: 30*3/1
+    energy-matrix:
+      amount: 90.0
+      expression: 30*3/1
+  outputs:
+    mass-construction-3:
+      amount: 10800.0
+      expression: 3600*3/1
+mass-construction-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 45.0
+      expression: 15*3/1
+    energy-matrix:
+      amount: 45.0
+      expression: 15*3/1
+    structure-matrix:
+      amount: 45.0
+      expression: 15*3/1
+  outputs:
+    mass-construction-4:
+      amount: 10800.0
+      expression: 3600*3/1
+mass-construction-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 45.0
+      expression: 15*3/1
+    energy-matrix:
+      amount: 45.0
+      expression: 15*3/1
+    information-matrix:
+      amount: 45.0
+      expression: 15*3/1
+    structure-matrix:
+      amount: 45.0
+      expression: 15*3/1
+  outputs:
+    mass-construction-5:
+      amount: 10800.0
+      expression: 3600*3/1
+mecha-core-1:
+  device: df-self-evolution-lab
+  inputs:
+    copper-ingot:
+      amount: 60.0
+      expression: 20*3/1
+    iron-ingot:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    mecha-core-1:
+      amount: 10800.0
+      expression: 3600*3/1
+mecha-core-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    mecha-core-2:
+      amount: 10800.0
+      expression: 3600*3/1
+mecha-core-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    energy-matrix:
+      amount: 30.0
+      expression: 10*3/1
+    structure-matrix:
+      amount: 30.0
+      expression: 10*3/1
+  outputs:
+    mecha-core-3:
+      amount: 10800.0
+      expression: 3600*3/1
+mecha-core-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    mecha-core-4:
+      amount: 10800.0
+      expression: 3600*3/1
+mecha-core-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 6.0
+      expression: 2*3/1
+    energy-matrix:
+      amount: 6.0
+      expression: 2*3/1
+    gravity-matrix:
+      amount: 6.0
+      expression: 2*3/1
+    information-matrix:
+      amount: 6.0
+      expression: 2*3/1
+    structure-matrix:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    mecha-core-5:
+      amount: 10800.0
+      expression: 3600*3/1
+mecha-core-6:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    mecha-core-6:
+      amount: 10800.0
+      expression: 3600*3/1
+mechanical-frame-1:
+  device: df-self-evolution-lab
+  inputs:
+    electric-motor:
+      amount: 90.0
+      expression: 30*3/1
+  outputs:
+    mechanical-frame-1:
+      amount: 10800.0
+      expression: 3600*3/1
+mechanical-frame-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    mechanical-frame-2:
+      amount: 10800.0
+      expression: 3600*3/1
+mechanical-frame-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    mechanical-frame-3:
+      amount: 10800.0
+      expression: 3600*3/1
+mechanical-frame-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    mechanical-frame-4:
+      amount: 10800.0
+      expression: 3600*3/1
+mechanical-frame-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    mechanical-frame-5:
+      amount: 10800.0
+      expression: 3600*3/1
+mechanical-frame-6:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    mechanical-frame-6:
+      amount: 10800.0
+      expression: 3600*3/1
+mechanical-frame-7:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    mechanical-frame-7:
+      amount: 10800.0
+      expression: 3600*3/1
+mechanical-frame-8:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    gravity-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    mechanical-frame-8:
+      amount: 10800.0
+      expression: 3600*3/1
+pile-sorter-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 90.0
+      expression: 30*3/1
+    energy-matrix:
+      amount: 90.0
+      expression: 30*3/1
+    structure-matrix:
+      amount: 90.0
+      expression: 30*3/1
+  outputs:
+    pile-sorter-1:
+      amount: 10800.0
+      expression: 3600*3/1
+pile-sorter-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 90.0
+      expression: 30*3/1
+    energy-matrix:
+      amount: 90.0
+      expression: 30*3/1
+    structure-matrix:
+      amount: 90.0
+      expression: 30*3/1
+  outputs:
+    pile-sorter-2:
+      amount: 10800.0
+      expression: 3600*3/1
+pile-sorter-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 90.0
+      expression: 30*3/1
+    energy-matrix:
+      amount: 90.0
+      expression: 30*3/1
+    structure-matrix:
+      amount: 90.0
+      expression: 30*3/1
+  outputs:
+    pile-sorter-3:
+      amount: 10800.0
+      expression: 3600*3/1
+pile-sorter-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 45.0
+      expression: 15*3/1
+    energy-matrix:
+      amount: 45.0
+      expression: 15*3/1
+    structure-matrix:
+      amount: 45.0
+      expression: 15*3/1
+  outputs:
+    pile-sorter-4:
+      amount: 10800.0
+      expression: 3600*3/1
+pile-sorter-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 45.0
+      expression: 15*3/1
+    energy-matrix:
+      amount: 45.0
+      expression: 15*3/1
+    structure-matrix:
+      amount: 45.0
+      expression: 15*3/1
+  outputs:
+    pile-sorter-5:
+      amount: 10800.0
+      expression: 3600*3/1
+pile-sorter-6:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    gravity-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    pile-sorter-6:
+      amount: 10800.0
+      expression: 3600*3/1
+ray-transmission-efficiency-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 120.0
+      expression: 40*3/1
+    energy-matrix:
+      amount: 120.0
+      expression: 40*3/1
+    structure-matrix:
+      amount: 120.0
+      expression: 40*3/1
+  outputs:
+    ray-transmission-efficiency-1:
+      amount: 10800.0
+      expression: 3600*3/1
+ray-transmission-efficiency-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    ray-transmission-efficiency-2:
+      amount: 10800.0
+      expression: 3600*3/1
+ray-transmission-efficiency-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    ray-transmission-efficiency-3:
+      amount: 10800.0
+      expression: 3600*3/1
+ray-transmission-efficiency-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    ray-transmission-efficiency-4:
+      amount: 10800.0
+      expression: 3600*3/1
+ray-transmission-efficiency-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    ray-transmission-efficiency-5:
+      amount: 10800.0
+      expression: 3600*3/1
+ray-transmission-efficiency-6:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    gravity-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    ray-transmission-efficiency-6:
+      amount: 10800.0
+      expression: 3600*3/1
+ray-transmission-efficiency-7:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    energy-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    gravity-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    information-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    structure-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    ray-transmission-efficiency-7:
+      amount: 10800.0
+      expression: 3600*3/1
+ray-transmission-efficiency-8:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    ray-transmission-efficiency-8:
+      amount: 10800.0
+      expression: 3600*3/1
+research-speed-1:
+  device: df-self-evolution-lab
+  inputs:
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    research-speed-1:
+      amount: 10800.0
+      expression: 3600*3/1
+research-speed-2:
+  device: df-self-evolution-lab
+  inputs:
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    research-speed-2:
+      amount: 10800.0
+      expression: 3600*3/1
+research-speed-3:
+  device: df-self-evolution-lab
+  inputs:
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    research-speed-3:
+      amount: 10800.0
+      expression: 3600*3/1
+research-speed-4:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 6.0
+      expression: 2*3/1
+  outputs:
+    research-speed-4:
+      amount: 10800.0
+      expression: 3600*3/1
+solar-sail-life-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 120.0
+      expression: 40*3/1
+    energy-matrix:
+      amount: 120.0
+      expression: 40*3/1
+    structure-matrix:
+      amount: 120.0
+      expression: 40*3/1
+  outputs:
+    solar-sail-life-1:
+      amount: 10800.0
+      expression: 3600*3/1
+solar-sail-life-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    solar-sail-life-2:
+      amount: 10800.0
+      expression: 3600*3/1
+solar-sail-life-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    solar-sail-life-3:
+      amount: 10800.0
+      expression: 3600*3/1
+solar-sail-life-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    solar-sail-life-4:
+      amount: 10800.0
+      expression: 3600*3/1
+solar-sail-life-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    solar-sail-life-5:
+      amount: 10800.0
+      expression: 3600*3/1
+solar-sail-life-6:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    solar-sail-life-6:
+      amount: 10800.0
+      expression: 3600*3/1
+sorter-cargo-integration:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    sorter-cargo-integration:
+      amount: 10800.0
+      expression: 3600*3/1
+sorter-cargo-stacking-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 120.0
+      expression: 40*3/1
+    energy-matrix:
+      amount: 120.0
+      expression: 40*3/1
+    structure-matrix:
+      amount: 120.0
+      expression: 40*3/1
+  outputs:
+    sorter-cargo-stacking-1:
+      amount: 10800.0
+      expression: 3600*3/1
+sorter-cargo-stacking-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    sorter-cargo-stacking-2:
+      amount: 10800.0
+      expression: 3600*3/1
+sorter-cargo-stacking-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    sorter-cargo-stacking-3:
+      amount: 10800.0
+      expression: 3600*3/1
+sorter-cargo-stacking-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    sorter-cargo-stacking-4:
+      amount: 10800.0
+      expression: 3600*3/1
+sorter-cargo-stacking-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    sorter-cargo-stacking-5:
+      amount: 10800.0
+      expression: 3600*3/1
+universe-exploration-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    universe-exploration-1:
+      amount: 10800.0
+      expression: 3600*3/1
+universe-exploration-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    universe-exploration-2:
+      amount: 10800.0
+      expression: 3600*3/1
+universe-exploration-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    universe-exploration-3:
+      amount: 10800.0
+      expression: 3600*3/1
+universe-exploration-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    gravity-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    information-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    universe-exploration-4:
+      amount: 10800.0
+      expression: 3600*3/1
+veins-utilization-1:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 120.0
+      expression: 40*3/1
+    energy-matrix:
+      amount: 120.0
+      expression: 40*3/1
+  outputs:
+    veins-utilization-1:
+      amount: 10800.0
+      expression: 3600*3/1
+veins-utilization-2:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    veins-utilization-2:
+      amount: 10800.0
+      expression: 3600*3/1
+veins-utilization-3:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    information-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    veins-utilization-3:
+      amount: 10800.0
+      expression: 3600*3/1
+veins-utilization-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    information-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    veins-utilization-4:
+      amount: 10800.0
+      expression: 3600*3/1
+veins-utilization-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    energy-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    gravity-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    information-matrix:
+      amount: 12.0
+      expression: 4*3/1
+    structure-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    veins-utilization-5:
+      amount: 10800.0
+      expression: 3600*3/1
+veins-utilization-6:
+  device: df-self-evolution-lab
+  inputs:
+    universe-matrix:
+      amount: 12.0
+      expression: 4*3/1
+  outputs:
+    veins-utilization-6:
+      amount: 10800.0
+      expression: 3600*3/1
+vertical-construction-1:
+  device: df-self-evolution-lab
+  inputs:
+    energy-matrix:
+      amount: 120.0
+      expression: 40*3/1
+  outputs:
+    vertical-construction-1:
+      amount: 10800.0
+      expression: 3600*3/1
+vertical-construction-2:
+  device: df-self-evolution-lab
+  inputs:
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    vertical-construction-2:
+      amount: 10800.0
+      expression: 3600*3/1
+vertical-construction-3:
+  device: df-self-evolution-lab
+  inputs:
+    energy-matrix:
+      amount: 60.0
+      expression: 20*3/1
+    structure-matrix:
+      amount: 60.0
+      expression: 20*3/1
+  outputs:
+    vertical-construction-3:
+      amount: 10800.0
+      expression: 3600*3/1
+vertical-construction-4:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    vertical-construction-4:
+      amount: 10800.0
+      expression: 3600*3/1
+vertical-construction-5:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    energy-matrix:
+      amount: 36.0
+      expression: 12*3/1
+    structure-matrix:
+      amount: 36.0
+      expression: 12*3/1
+  outputs:
+    vertical-construction-5:
+      amount: 10800.0
+      expression: 3600*3/1
+vertical-construction-6:
+  device: df-self-evolution-lab
+  inputs:
+    electromagnetic-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    energy-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    gravity-matrix:
+      amount: 18.0
+      expression: 6*3/1
+    structure-matrix:
+      amount: 18.0
+      expression: 6*3/1
+  outputs:
+    vertical-construction-6:
+      amount: 10800.0
+      expression: 3600*3/1

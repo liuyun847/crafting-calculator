@@ -347,16 +347,30 @@ class TestMixedScenarios:
         """
         测试从混合生产链中提取基础原料
 
-        在当前代码实现中，铁矿石和煤炭都被视为基础原料
+        物料平衡口径（2026-10-26 起）：外购量 = 总需求 - 树里的自产。
+        采集类空输入配方（采矿/抽水）默认不展开，所以铁矿石和煤炭都按外购原料统计；
+        打开 auto_expand_source_recipes 之后，铁矿石会由「采矿」节点自产、不再是基础原料
         """
         path = raw_resource_calculator.find_production_paths("钢板")[0]
         root = raw_resource_calculator.build_crafting_tree("钢板", 2.0, path)
 
         raw_materials = raw_resource_calculator.get_raw_materials(root)
 
-        # 验证煤炭和铁矿石都是基础原料
+        # 默认口径下两者都要外购：煤炭没有任何配方；铁矿石虽然存在采集配方，
+        # 但采集节点不入链，所以它出现在「产能不足」里而不是「基础原料」里
         assert "煤炭" in raw_materials
-        assert "铁矿石" in raw_materials
+        assert "铁矿石" not in raw_materials
+        assert raw_resource_calculator.get_unbalanced_items(root)["铁矿石"] > 0
+
+        # 打开采集配方展开后，铁矿石由采矿节点自产，不再算基础原料
+        raw_resource_calculator.auto_expand_source_recipes = True
+        raw_resource_calculator.clear_cache()
+        path = raw_resource_calculator.find_production_paths("钢板")[0]
+        root = raw_resource_calculator.build_crafting_tree("钢板", 2.0, path)
+        expanded = raw_resource_calculator.get_raw_materials(root)
+
+        assert "铁矿石" not in expanded
+        assert "煤炭" in expanded
 
     def test_complete_chain_device_count(self, raw_resource_calculator):
         """

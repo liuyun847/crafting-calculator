@@ -386,19 +386,26 @@ class ApplicationController:
             self.io.print("选中的替代路径为空")
             return
 
-        new_tree = self._build_tree_from_path(selected, target_rate)
+        # 替代路径是一串「自上而下」的节点，这里把整条链建成一棵真正的子树，
+        # 接回主树被替换的位置——输入关系、设备数都按真实结构重算（2026-10-26 修复）
+        branch = self._build_branch_tree(selected, info["amount"])
+        if not branch:
+            self.io.print("路径切换失败")
+            return
+
+        new_tree = self._replace_node(main_tree, node_id, branch)
         if not new_tree:
             self.io.print("路径切换失败")
             return
 
-        old_device = info["device_count"]
-        new_device = sum(n.get("device_count", 0) for n in selected)
+        old_total = calc._count_total_devices(main_tree)
+        new_total = calc._count_total_devices(new_tree)
         self.io.print(
             f"\n切换节点 #{node_id} ({info['item_name']}) 到路径 {path_index + 1}"
         )
         self.io.print(
-            f"原设备数: {format_device_count(old_device)} → "
-            f"新设备数: {format_device_count(new_device)}"
+            f"整条产线设备数: {format_device_count(old_total)} → "
+            f"{format_device_count(new_total)}"
         )
 
         new_id_map = self._assign_node_ids(new_tree)
@@ -747,8 +754,20 @@ class ApplicationController:
                 child, indent + 1, child_is_last, child_prefixes, node_counter
             )
 
-    def _print_raw_materials(self, raw_materials: Dict[str, float]) -> None:
-        """打印基础原料消耗"""
+    def _print_raw_materials(
+        self,
+        raw_materials: Dict[str, float],
+        unbalanced: Optional[Dict[str, float]] = None,
+        byproducts: Optional[Dict[str, float]] = None,
+    ) -> None:
+        """
+        打印物料统计：基础原料、产能缺口、剩余副产物
+
+        Args:
+            raw_materials: {物品: 外购速度}，没有配方可生产、必须外部供应的物品
+            unbalanced: {物品: 缺口速度}，有配方但树里产能不足的物品
+            byproducts: {物品: 剩余速度}，产出多于消耗的物品
+        """
         self.io.print("\n基础原料消耗:")
         self.io.print("-" * 50)
         if not raw_materials:
@@ -757,6 +776,20 @@ class ApplicationController:
             for item, amount in raw_materials.items():
                 self.io.print(f"{item}: {amount:.2f}/s")
         self.io.print("-" * 50)
+
+        if unbalanced:
+            self.io.print("\n产能不足（有配方，但本树里没有安排生产，需额外外购）:")
+            self.io.print("-" * 50)
+            for item, amount in unbalanced.items():
+                self.io.print(f"{item}: 缺 {amount:.2f}/s")
+            self.io.print("-" * 50)
+
+        if byproducts:
+            self.io.print("\n剩余副产物（产出多于消耗）:")
+            self.io.print("-" * 50)
+            for item, surplus in byproducts.items():
+                self.io.print(f"{item}: 余 {surplus:.2f}/s")
+            self.io.print("-" * 50)
 
     def _print_device_stats(self, device_stats: Dict[str, float]) -> None:
         """打印设备统计"""
@@ -831,7 +864,9 @@ class ApplicationController:
         tree_node = self._dict_to_node(tree)
         raw_materials = calc.get_raw_materials(tree_node)
         device_stats = calc.get_device_stats(tree_node)
-        self._print_raw_materials(raw_materials)
+        unbalanced = calc.get_unbalanced_items(tree_node)
+        byproducts = calc.get_byproducts(tree_node)
+        self._print_raw_materials(raw_materials, unbalanced, byproducts)
         self._print_device_stats(device_stats)
 
         alt_nodes = [
@@ -861,45 +896,176 @@ class ApplicationController:
         )
         self.io.print("=" * 60)
         current_device_count = node_info["device_count"]
+        current_recipe = node_info["node"].get("recipe") or {}
         for i, alt_path in enumerate(alternative_paths, 1):
             if not alt_path:
                 continue
-            alt_device_count = sum(
-                node.get("device_count", 0) for node in alt_path
-            )
-            device_diff = alt_device_count - current_device_count
+            # 替代路径的「首项」是同一物品的另一种配方，比较时只看这一段有多重
+            alt_head_device = alt_path[0].get("device_count", 0.0)
+            device_diff = alt_head_device - current_device_count
             if device_diff > 0:
                 diff_str = f"(+{device_diff:.2f})"
             elif device_diff < 0:
                 diff_str = f"({device_diff:.2f})"
             else:
                 diff_str = "(相同)"
+            alt_recipe = alt_path[0].get("recipe") or {}
+            inputs = ", ".join(
+                f"{name}×{data.get('amount', 0)}"
+                for name, data in (alt_recipe.get("inputs") or {}).items()
+            )
             self.io.print(f"\n  路径 {i}:")
             self.io.print(
-                f"    设备总数: {format_device_count(alt_device_count)} {diff_str}")
+                f"    本环节设备数: {format_device_count(alt_head_device)} {diff_str}"
+            )
+            if inputs:
+                self.io.print(f"    配方输入: {inputs}（{alt_recipe.get('device', '未知设备')}）")
             path_items = " → ".join(
                 f"{node.get('item_name', '未知')}"
-                f"({format_device_count(node.get('device_count', 0))})"
-                for node in alt_path[:5]
+                for node in alt_path
             )
-            if len(alt_path) > 5:
-                path_items += f" ... ({len(alt_path) - 5} 更多)"
-            self.io.print(f"    路径: {path_items}")
+            self.io.print(f"    产品链: {path_items}")
+        if not alternative_paths or not any(alternative_paths):
+            self.io.print("  （该节点当前配方已是唯一写法）")
         self.io.print("=" * 60)
 
-    def _build_tree_from_path(
-        self, path: List[Dict[str, Any]], target_rate: float
+    def _build_branch_tree(
+        self, chain: List[Dict[str, Any]], rate: float
     ) -> Optional[Dict[str, Any]]:
-        """从路径构建树结构（简化版本，保持原有实现）"""
-        if not path:
+        """
+        把一串「自上而下」的替代路径节点建成子树
+
+        第一个节点是被替换的目标物品（占用该物品在整条产线上的需求速度 rate），
+        其余节点按路径顺序逐级挂成子节点，并用本节点的产出量推算设备数与各级输入量。
+
+        Args:
+            chain: 替代路径节点列表（每组至少含 item_name，通常带 recipe / device_count）
+            rate: 被替换物品需要的速度（个/秒）
+
+        Returns:
+            子树根节点字典，路径为空时返回 None
+        """
+        if not chain:
             return None
-        root = path[0].copy()
-        root["children"] = []
-        for node in path[1:]:
-            child = node.copy()
-            child["children"] = []
-            root["children"].append(child)
+
+        head = chain[0]
+        recipe = self._recipe_for_item(head.get("item_name", "")) or head.get("recipe") or {}
+        output_rate = self._output_rate(recipe, head.get("item_name", ""))
+        root: Dict[str, Any] = {
+            "item_name": head.get("item_name", ""),
+            "amount": rate,
+            "device_count": rate / output_rate if output_rate else 0.0,
+            "recipe": recipe,
+            "inputs": {},
+            "children": [],
+            "path_info": {"path_id": 0, "is_alternative": False, "alternative_count": 0},
+            "alternative_paths": [],
+        }
+
+        current = root
+        for node in chain[1:]:
+            name = node.get("item_name", "")
+            item_recipe = self._recipe_for_item(name) or node.get("recipe") or {}
+            item_output = self._output_rate(item_recipe, name)
+            # 上一步对它的需求量（already 在 current["inputs"] 里记过）
+            demand = current.get("_next_demand", 0.0)
+            child: Dict[str, Any] = {
+                "item_name": name,
+                "amount": demand,
+                "device_count": demand / item_output if item_output else 0.0,
+                "recipe": item_recipe,
+                "inputs": {},
+                "children": [],
+                "path_info": {"path_id": 0, "is_alternative": False, "alternative_count": 0},
+                "alternative_paths": [],
+            }
+            current["children"].append(child)
+            current.pop("_next_demand", None)
+
+            # 推算下一级需求：该配方的第一个输入 × 设备数
+            inputs = list(item_recipe.get("inputs", {}).items())
+            if inputs:
+                next_name, next_data = inputs[0]
+                current = child
+                current["_next_demand"] = next_data.get("amount", 0.0) * child["device_count"]
+                current["_next_name"] = next_name
+
+        self._strip_temp_keys(root)
         return root
+
+    def _strip_temp_keys(self, node: Dict[str, Any]) -> None:
+        """移除建树过程中用的临时键（下划线开头的内部字段）"""
+        for key in [k for k in node if k.startswith("_")]:
+            node.pop(key, None)
+        for child in node.get("children", []):
+            self._strip_temp_keys(child)
+
+    def _recipe_for_item(self, item_name: str) -> Optional[Dict[str, Any]]:
+        """
+        查找生产指定物品的配方（取配方文件里的第一条）
+
+        Args:
+            item_name: 物品名称
+
+        Returns:
+            配方字典，找不到时返回 None
+        """
+        if not item_name:
+            return None
+        recipes = self.recipe_manager.search_recipes_by_item(
+            item_name, search_inputs=False, search_outputs=True
+        )
+        return recipes[0] if recipes else None
+
+    @staticmethod
+    def _output_rate(recipe: Dict[str, Any], item_name: str) -> float:
+        """
+        取某配方对指定物品的单台产出速度
+
+        Args:
+            recipe: 配方字典
+            item_name: 物品名称
+
+        Returns:
+            个/秒，取不到时返回 0.0
+        """
+        item = (recipe.get("outputs") or {}).get(item_name)
+        if isinstance(item, dict):
+            return float(item.get("amount", 0.0) or 0.0)
+        return 0.0
+
+    def _replace_node(
+        self, tree: Dict[str, Any], node_id: int, branch: Dict[str, Any]
+    ) -> Optional[Dict[str, Any]]:
+        """
+        把树中前序遍历编号为 node_id 的节点替换成 branch（返回新的树）
+
+        不修改传入的树，便于同一条命令里对比新旧结果。
+
+        Args:
+            tree: 原合成树
+            node_id: 前序遍历编号（根为 1）
+            branch: 替换用的子树
+
+        Returns:
+            替换后的新树
+        """
+        counter = [0]
+
+        def clone_and_replace(node: Dict[str, Any]) -> Dict[str, Any]:
+            counter[0] += 1
+            if counter[0] == node_id:
+                replacement = dict(branch)
+                replacement["amount"] = node["amount"]
+                return replacement
+            new_node = dict(node)
+            new_node["children"] = [
+                clone_and_replace(child) for child in node.get("children", [])
+            ]
+            return new_node
+
+        new_tree = clone_and_replace(tree)
+        return new_tree if counter[0] >= node_id else None
 
     def _check_has_alternatives(self, tree_dict: Dict[str, Any]) -> bool:
         """检查树中是否有节点存在替代路径"""

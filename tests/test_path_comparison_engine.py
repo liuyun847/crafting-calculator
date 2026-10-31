@@ -83,9 +83,11 @@ class TestFindAlternativePathsAtNode:
     """测试 find_alternative_paths_at_node 方法"""
 
     def test_single_alternative_path(self, path_comparison_engine):
-        """测试单个替代路径"""
+        """测试单个替代路径（2026-10-26 起按「配方不同」判定，同配方不算替代）"""
         main_node = CraftingNode("铁锭", 1.0)
+        main_node.recipe = {"device": "熔炉"}
         alt_node = CraftingNode("铁锭", 1.0)
+        alt_node.recipe = {"device": "高级熔炉"}
 
         all_paths = [[main_node], [alt_node]]
 
@@ -93,19 +95,35 @@ class TestFindAlternativePathsAtNode:
             main_node, all_paths)
 
         assert len(result) == 1
+        assert result[0][0].recipe == {"device": "高级熔炉"}
 
     def test_multiple_alternative_paths(self, path_comparison_engine):
         """测试多个替代路径"""
         main_node = CraftingNode("铁锭", 1.0)
+        main_node.recipe = {"device": "熔炉"}
         alt_node1 = CraftingNode("铁锭", 1.0)
+        alt_node1.recipe = {"device": "高级熔炉"}
         alt_node2 = CraftingNode("铁锭", 1.0)
+        alt_node2.recipe = {"device": "电弧熔炉"}
 
         all_paths = [[main_node], [alt_node1], [alt_node2]]
 
         result = path_comparison_engine.find_alternative_paths_at_node(
             main_node, all_paths)
 
-        assert len(result) >= 1
+        assert len(result) == 2
+
+    def test_same_recipe_is_not_alternative(self, path_comparison_engine):
+        """同配方的另一条路径不算替代路径"""
+        main_node = CraftingNode("铁锭", 1.0)
+        main_node.recipe = {"device": "熔炉"}
+        same_node = CraftingNode("铁锭", 1.0)
+        same_node.recipe = {"device": "熔炉"}
+
+        result = path_comparison_engine.find_alternative_paths_at_node(
+            main_node, [[main_node], [same_node]])
+
+        assert result == []
 
     def test_no_alternative_paths(self, path_comparison_engine):
         """测试无替代路径"""

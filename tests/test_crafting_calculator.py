@@ -50,11 +50,14 @@ class TestCalculateProductionChain:
                 assert device_counts[i] <= device_counts[i+1]
 
     def test_raw_material_chain(self, calculator):
-        """测试基础原料生产链"""
+        """测试基础原料
+
+        2026-10-26 起采集类空输入配方默认不展开：基础原料没有可规划的生产链，
+        直接算它返回空列表（要看采集设备，可打开 auto_expand_source_recipes）
+        """
         trees = calculator.calculate_production_chain("铁矿石", 1.0)
 
-        assert len(trees) > 0
-        assert trees[0]["item_name"] == "铁矿石"
+        assert trees == []
 
 
 class TestFindProductionPaths:
@@ -84,6 +87,54 @@ class TestFindProductionPaths:
         paths = calculator.find_production_paths("铁锭")
 
         assert len(paths) > 0
+
+    def test_multilevel_chain_with_raw_materials(self, recipe_manager):
+        """回归：多级配方里出现基础原料时，路径不能整条丢失
+
+        2026-10-26 修复前，只要配方的输入里有基础原料（返回空路径 [[]]），
+        _combine_paths 就会把该配方的组合结果吞成空，长链因此全部零路径。
+        这里用最小配方搭「成品 ← 中间件 ← 两种基础原料」三级链验证。
+        """
+        from calculator import CraftingCalculator
+
+        recipe_manager.recipes = {
+            "甲冶炼": {
+                "device": "熔炉",
+                "inputs": {"甲矿": {"amount": 1.0, "expression": "1"}},
+                "outputs": {"甲锭": {"amount": 1.0, "expression": "1"}},
+            },
+            "乙冶炼": {
+                "device": "熔炉",
+                "inputs": {"乙矿": {"amount": 1.0, "expression": "1"}},
+                "outputs": {"乙锭": {"amount": 1.0, "expression": "1"}},
+            },
+            "中间件": {
+                "device": "组装机",
+                "inputs": {
+                    "甲锭": {"amount": 1.0, "expression": "1"},
+                    "乙锭": {"amount": 1.0, "expression": "1"},
+                },
+                "outputs": {"中间件": {"amount": 1.0, "expression": "1"}},
+            },
+            "成品": {
+                "device": "组装机",
+                "inputs": {"中间件": {"amount": 1.0, "expression": "1"}},
+                "outputs": {"成品": {"amount": 1.0, "expression": "1"}},
+            },
+        }
+        calculator = CraftingCalculator(recipe_manager)
+
+        paths = calculator.find_production_paths("成品")
+
+        assert len(paths) == 1
+        assert [recipe["device"] + ":" + next(iter(recipe["outputs"])) for recipe in paths[0]] == [
+            "组装机:成品",
+            "组装机:中间件",
+            "熔炉:甲锭",
+            "熔炉:乙锭",
+        ]
+        trees = calculator.calculate_production_chain("成品", 1.0)
+        assert len(trees) == 1
 
 
 class TestCombinePaths:
@@ -131,6 +182,70 @@ class TestCombinePaths:
         result = calculator._combine_paths(paths_list)
 
         # 1 x 2 x 1 = 2 种组合
+        assert len(result) == 2
+
+    def test_raw_material_group_not_dropped(self, calculator):
+        """回归：基础原料输入（空路径）不能把整条组合吞掉
+
+        2026-10-26 修复：旧实现用「跨迭代累计」的 seen_paths 去重，
+        _combine_paths([[A], [[]]]) 会把第二条（同一配方串）判成重复，
+        导致「A + 任一基础原料」的配方全部零路径
+        """
+        recipe_a = {"recipe": "A"}
+
+        result = calculator._combine_paths([[[recipe_a]], [[]]])
+
+        assert result == [[recipe_a]]
+
+    def test_multiple_raw_materials(self, calculator):
+        """多个基础原料输入（都是空路径）只算一种组合"""
+        recipe_a = {"recipe": "A"}
+
+        result = calculator._combine_paths(
+            [[[recipe_a]], [[]], [[]], [[]]]
+        )
+
+        assert result == [[recipe_a]]
+
+    def test_empty_group_invalidates_paths(self, calculator):
+        """某个输入连一条生产路径都没有：该配方作废，整体返回空"""
+        assert calculator._combine_paths(
+            [[[{"recipe": "A"}]], []]
+        ) == []
+
+    def test_same_recipe_twice_not_deduplicated(self, calculator):
+        """两个输入走同一条配方时，不能被去重逻辑吃掉"""
+        recipe_a = {"recipe": "A"}
+
+        result = calculator._combine_paths([[[recipe_a]], [[recipe_a]]])
+
+        assert result == [[recipe_a, recipe_a]]
+
+    def test_inputs_not_mutated(self, calculator):
+        """组合过程不得修改调用方传入的列表（结果只读约定）"""
+        paths_list = [[[{"recipe": "A"}]]]
+
+        calculator._combine_paths(paths_list)
+
+        assert paths_list == [[[{"recipe": "A"}]]]
+
+    def test_path_length_pruning(self, calculator):
+        """超长路径被剪枝，且不会误删未超长的组合"""
+        long_path = [{"recipe": "X%d" % i} for i in range(3)]
+
+        result = calculator._combine_paths([[[{"recipe": "A"}], long_path]], max_path_length=2)
+
+        assert result == [[{"recipe": "A"}]]
+
+    def test_max_paths_early_stop(self, calculator):
+        """达到 max_paths 上限即停止"""
+        paths_list = [
+            [[{"recipe": "A1"}], [{"recipe": "A2"}], [{"recipe": "A3"}]],
+            [[{"recipe": "B1"}], [{"recipe": "B2"}], [{"recipe": "B3"}]],
+        ]
+
+        result = calculator._combine_paths(paths_list, max_paths=2)
+
         assert len(result) == 2
 
 
@@ -317,7 +432,11 @@ class TestGetRawMaterials:
     """测试 get_raw_materials 方法"""
 
     def test_simple_tree(self, calculator):
-        """测试简单树"""
+        """测试简单树
+
+        2026-10-26 起按物料平衡统计：只累加各节点对某物品的需求量。
+        根节点产的是成品本身，不算对原料的需求，所以铁矿石就是子节点的 2.0
+        """
         root = CraftingNode("铁锭", 1.0)
         child = CraftingNode("铁矿石", 2.0)
         child.recipe = None
@@ -327,6 +446,23 @@ class TestGetRawMaterials:
 
         assert "铁矿石" in materials
         assert materials["铁矿石"] == 2.0
+
+    def test_shared_raw_material_counted_once(self, calculator):
+        """同一原料被两个配方共用时，按总需求统计而不是被树去重吃掉"""
+        root = CraftingNode("成品", 1.0)
+        left = CraftingNode("左件", 1.0)
+        right = CraftingNode("右件", 1.0)
+        ore_a = CraftingNode("铁矿石", 2.0)
+        ore_b = CraftingNode("铁矿石", 3.0)
+        left.recipe = {"device": "组装机", "inputs": {}, "outputs": {"左件": {"amount": 1.0}}}
+        right.recipe = {"device": "组装机", "inputs": {}, "outputs": {"右件": {"amount": 1.0}}}
+        left.children = [ore_a]
+        right.children = [ore_b]
+        root.children = [left, right]
+
+        materials = calculator.get_raw_materials(root)
+
+        assert materials["铁矿石"] == 5.0
 
     def test_complex_tree(self, calculator):
         """测试复杂树"""

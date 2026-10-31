@@ -53,19 +53,26 @@ class PathComparisonEngine:
 
         def calculate_path_score(path: List[Dict[str, Any]]) -> Tuple[float, int]:
             """
-            计算路径的评分（设备数，配方数）
-            评分越低越好
+            计算路径的粗略评分（估算设备数，配方数），评分越低越好
+
+            这里拿不到各节点的真实产量，只能用配方产出速率粗略估算；
+            精确的主路径选择在 CraftingCalculator 里按合成树总设备数做。
+            多产出配方按「通用产出速率」折算，不再误用第一个输出。
             """
-            # 估算设备数量（基于配方输出量）
             total_devices = 0.0
             for recipe in path:
-                if recipe and "outputs" in recipe and recipe["outputs"]:
-                    # 使用第一个输出的amount作为参考
-                    first_output = list(recipe["outputs"].values())[0]
-                    if isinstance(first_output, dict) and "amount" in first_output:
-                        # 设备数与产出率成反比
-                        total_devices += 1.0 / \
-                            max(first_output["amount"], 0.001)
+                if not recipe or not recipe.get("outputs"):
+                    continue
+                rates = [
+                    item.get("amount", 0.0)
+                    for item in recipe["outputs"].values()
+                    if isinstance(item, dict)
+                ]
+                positive = [rate for rate in rates if rate > 0]
+                if not positive:
+                    continue
+                # 设备数与单位产出速率成反比
+                total_devices += 1.0 / max(sum(positive) / len(positive), 0.001)
 
             return (total_devices, len(path))
 
@@ -82,40 +89,84 @@ class PathComparisonEngine:
         """
         找到指定节点处所有其他可能的路径
 
-        算法逻辑：
-        1. 找到所有包含该物品的完整路径
-        2. 排除包含当前节点对象的路径（这是当前路径，不是替代路径）
-        3. 收集其他路径在该节点的不同子树
+        旧实现要求「当前节点对象出现在 all_paths 里」，而传入的是另外构建的临时树，
+        对象永远对不上，导致替代路径恒为空（2026-10-26 修复）。现在按物品名定位：
+        取该物品在其他树里的子路径，且其配方与本节点所用配方不同（同配方不算替代）。
 
         Args:
             node: 当前节点
-            all_paths: 所有完整的路径列表（每个路径是CraftingNode列表）
-            current_path_id: 当前路径的ID
+            all_paths: 所有候选路径（每条是节点列表，节点来自另一棵临时树）
+            current_path_id: 当前路径的ID（保留参数，暂未参与判断）
 
         Returns:
-            替代路径列表，每条路径是一个CraftingNode列表
+            替代路径列表，每条路径是一个CraftingNode列表（本节点所在子树在别处的写法）
         """
-        alternative_paths = []
+        alternative_paths: List[List[CraftingNode]] = []
+        current_recipe = node.recipe or {}
+        node_path_key = tuple(
+            ancestor.item_name
+            for ancestor in self._ancestors(node)
+        )
 
-        # 找到所有包含该物品的其他路径
         for path in all_paths:
-            # 跳过包含当前节点对象的路径（这是当前路径，不是替代路径）
-            if node in path:
+            # 与当前节点所处路径完全相同的路径就是「本路径」，不是替代
+            parent_key = tuple(match.item_name for match in path)
+            if parent_key == node_path_key:
                 continue
 
-            # 找到路径中对应此物品的节点
-            matching_nodes = [n for n in path if n.item_name == node.item_name]
-
-            for match_node in matching_nodes:
-                # 检查是否是不同的路径选择，或者是不同路径中的相同节点
-                # 如果是不同对象（位于不同路径中），则认为是替代路径
-                if node is not match_node:
-                    # 提取从该节点开始的子路径
-                    sub_path = self._extract_sub_path(path, match_node)
-                    if sub_path and sub_path not in alternative_paths:
-                        alternative_paths.append(sub_path)
+            for match_node in path:
+                if match_node.item_name != node.item_name:
+                    continue
+                # 配方相同视为同一写法，不算替代
+                if (match_node.recipe or {}) == current_recipe:
+                    continue
+                sub_path = self._extract_sub_path(path, match_node)
+                # 同一物品的不同写法（配方不同）都算；按配方而不是物品名序列去重，
+                # 否则第二个替代配方会被前一个的序列挡掉（2026-10-26 修复）
+                if sub_path and not self._has_recipe(sub_path[0], alternative_paths):
+                    alternative_paths.append(sub_path)
 
         return alternative_paths
+
+    def _ancestors(self, node: CraftingNode) -> List[CraftingNode]:
+        """
+        取节点到根的祖先物品名（由根到父节点）
+
+        Args:
+            node: 当前节点
+
+        Returns:
+            祖先节点列表（根在前）
+        """
+        chain: List[CraftingNode] = []
+        current = node.parent
+        while current is not None:
+            chain.append(current)
+            current = current.parent
+        chain.reverse()
+        return chain
+
+    def _has_recipe(
+        self,
+        head: CraftingNode,
+        existing: List[List[CraftingNode]],
+    ) -> bool:
+        """
+        判断已有替代路径里是否已有「同一条配方」的写法
+
+        Args:
+            head: 候选路径的首个节点（同一物品的另一种配方）
+            existing: 已有替代路径列表
+
+        Returns:
+            已存在相同配方时返回 True
+        """
+        recipe = head.recipe or {}
+        return any(
+            (path[0].recipe or {}) == recipe
+            for path in existing
+            if path
+        )
 
     def _is_different_path_choice(
         self, node1: CraftingNode, node2: CraftingNode

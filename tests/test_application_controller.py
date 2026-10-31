@@ -636,41 +636,64 @@ class TestShowAlternativePaths:
     """测试替代路径显示"""
 
     def test_show_with_diff(self, controller, mock_io):
-        node_info = {"item_name": "煤炭", "device_count": 1.0}
-        alt_paths = [[{"item_name": "煤炭", "device_count": 0.5}]]
+        node_info = {
+            "item_name": "煤炭",
+            "device_count": 1.0,
+            "node": {"recipe": {"device": "熔炉", "inputs": {"煤": {"amount": 1.0}}}},
+        }
+        alt_paths = [[{"item_name": "煤炭", "device_count": 0.5, "recipe": {"device": "高级熔炉"}}]]
         controller._show_alternative_paths(3, node_info, alt_paths)
         assert mock_io.contains("节点 #3 (煤炭) 的可选路径")
         assert mock_io.contains("路径 1")
         assert mock_io.contains("(-0.50)")
 
     def test_show_increase_diff(self, controller, mock_io):
-        node_info = {"item_name": "煤炭", "device_count": 1.0}
-        alt_paths = [[{"item_name": "煤炭", "device_count": 2.0}]]
+        node_info = {"item_name": "煤炭", "device_count": 1.0, "node": {}}
+        alt_paths = [[{"item_name": "煤炭", "device_count": 2.0, "recipe": {"device": "高级熔炉"}}]]
         controller._show_alternative_paths(1, node_info, alt_paths)
         assert mock_io.contains("(+1.00)")
 
 
-class TestBuildTreeFromPath:
-    """测试从路径构建树"""
+class TestBuildBranchTree:
+    """测试替代路径建树与节点替换（原 _build_tree_from_path 已被 _build_branch_tree 取代）"""
 
     def test_single_node(self, controller):
-        path = [{"item_name": "铁锭", "amount": 5.0, "device_count": 1.0}]
-        tree = controller._build_tree_from_path(path, 5.0)
+        chain = [{"item_name": "铁锭", "device_count": 1.0}]
+        tree = controller._build_branch_tree(chain, 5.0)
         assert tree is not None
         assert tree["item_name"] == "铁锭"
         assert tree["children"] == []
+        assert tree["amount"] == 5.0
 
     def test_multi_node(self, controller):
-        path = [
-            {"item_name": "铁锭", "amount": 5.0, "device_count": 1.0},
-            {"item_name": "铁矿石", "amount": 10.0, "device_count": 2.0},
+        chain = [
+            {"item_name": "铁锭", "device_count": 1.0},
+            {"item_name": "铁矿石", "device_count": 2.0},
         ]
-        tree = controller._build_tree_from_path(path, 5.0)
+        tree = controller._build_branch_tree(chain, 5.0)
         assert tree["item_name"] == "铁锭"
         assert len(tree["children"]) == 1
+        assert tree["children"][0]["item_name"] == "铁矿石"
 
     def test_empty_path(self, controller):
-        assert controller._build_tree_from_path([], 5.0) is None
+        assert controller._build_branch_tree([], 5.0) is None
+
+    def test_replace_node(self, controller):
+        tree = {
+            "item_name": "成品",
+            "amount": 1.0,
+            "device_count": 1.0,
+            "recipe": {},
+            "inputs": {},
+            "children": [
+                {"item_name": "A", "amount": 1.0, "device_count": 1.0, "recipe": {}, "inputs": {}, "children": []}
+            ],
+        }
+        branch = {"item_name": "A", "amount": 1.0, "device_count": 2.0, "recipe": {}, "inputs": {}, "children": []}
+        new_tree = controller._replace_node(tree, 2, branch)
+        assert new_tree["children"][0]["device_count"] == 2.0
+        # 原树不被修改
+        assert tree["children"][0]["device_count"] == 1.0
 
 
 class TestDictToNode:
