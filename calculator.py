@@ -160,6 +160,10 @@ class CraftingCalculator:
             paths = self.find_production_paths(target_item)
             # 主路径就是第一条（按构造顺序，不是按设备数），其余作为替代路径候选
             main_path = paths[0] if paths else []
+            if not main_path:
+                # 路径组合被 max_path_length 剪空（链路本身比上限还长，见 universe-matrix）：
+                # 退回「每个物品取第一条配方」的贪心链，建树只需要这个入口配方
+                main_path = self._greedy_path(target_item)
             return [
                 self._build_main_tree_dict(
                     target_item, target_rate, main_path, paths
@@ -270,6 +274,40 @@ class CraftingCalculator:
                 if output_item.strip() == item_name:
                     return True
         return False
+
+    def _greedy_path(
+        self, target_item: str, visited: FrozenSet[str] = frozenset()
+    ) -> List[Dict[str, Any]]:
+        """
+        按「每个物品取配方文件里的第一条配方」拼一条贯通路径
+
+        路径枚举的上限 max_path_length 是给替代路径用的；链路本身比它还长时，
+        所有组合都会被剪掉（universe-matrix 就是这种：五条矩阵加起来超过 90 个配方），
+        而建树只需要路径里的第一条配方决定目标物品走哪条线，所以退回贪心链。
+
+        Args:
+            target_item: 目标物品
+            visited: 已访问的物品集合，用来截断成环
+
+        Returns:
+            配方序列（目标在前，上游在后）；目标没有可展开的配方时返回空列表
+        """
+        if target_item in visited:
+            return []
+        producing = self.recipe_manager.search_recipes_by_item(
+            target_item, search_inputs=False, search_outputs=True
+        )
+        if not producing:
+            return []
+        recipe = producing[0]
+        if not recipe.get("inputs"):
+            # 采集类配方：视为原料边界，不展开
+            return []
+        chain: List[Dict[str, Any]] = [recipe]
+        new_visited = frozenset(set(visited) | {target_item})
+        for input_item in recipe["inputs"]:
+            chain.extend(self._greedy_path(input_item, new_visited))
+        return chain
 
     def find_production_paths(
         self, target_item: str, visited: FrozenSet[str] = frozenset()

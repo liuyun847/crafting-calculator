@@ -133,6 +133,7 @@ last_game: 配方文件名
 - **节点标记 `[+N]`：** 该物品除当前配方外还有 N 条配方（`_alternatives_by_item`，按配方去重，与路径组合是否被截断无关）
 - **无状态路径切换：** `use-path` 把替代路径建成子树、接回原树对应节点后整条重算，显示整条产线设备数变化（不缓存中间树）
 - **路径枚举只为主路径服务**：候选路径最多 `max_route_candidates`（5000）条，顶层 `_combine_paths` 到量即停；更深的组合不再全量枚举
+- **组合被剪空时退回贪心链**（`_greedy_path`，2026-10-31）：单条路径长度受 `max_path_length`（50）限制，链路本身就比它长时所有组合都会被剪掉（DSP 的 `universe-matrix`：五条矩阵合计 90 多个配方），这时按「每个物品取配方文件里的第一条」拼一条链，建树只需要它的第一条配方
 - **深度退避：** 路径按深度上限 4→6→8→12→40 逐档尝试，超时（`calculate_timeout_seconds`）或爆内存就换下一档，最深的档跑不动就返回空
 
 ### 物料统计口径
@@ -219,7 +220,7 @@ python -m pytest tests/ -m integration                    # 只运行集成测�
 | shared/utils/ | test_shared_utils.py 等 | 81% |
 | io_interface.py | test_io_interface.py | 84% |
 | application_controller.py | test_application_controller.py | 83%（无状态命令测试） |
-| **整体** | 463 个测试用例 | **95%** |
+| **整体** | 465 个测试用例 | **95%** |
 
 ### 测试 Fixtures
 
@@ -284,7 +285,7 @@ markers = [
 - **分支爆炸已从「枚举」侧解决**（2026-10-26）：树改成需求传播后，设备数与原料不再依赖路径组合数；路径枚举只为主路径服务，顶层组合到 `max_route_candidates` 即停。DSP 实测：科技/升级类（5 种矩阵各 10 个）从 3.9 秒降到 0.09 秒，普通制造品 1~2 毫秒。
 - **主路径仍是「配方文件里的第一条」**，不是全组合最优：多配方物品要换产线得用 `alts`/`use-path` 手动切；跨多个物品的联合最优（比如「铜锭走 A、铁锭走 B 时才最省」）目前没做全局求解。
 - **采集类空输入配方默认不展开**：采矿机/抽水机这类配方（输入为空）默认视为原料边界，想看采集设备把 `auto_expand_source_recipes` 置为 True。
-- **外部对账做过一轮**（2026-10-31，脚本 `tools/dsp_recon.py`、报告 `dsp-recon.md`）：用 FactorioLab 的 DSP 数据集 + 独立线性规划求解器核对引擎，判据是「每条链路『物品→配方』唯一时，引擎解 = LP 解」，三类案例逐位相等、抽查 9 个目标 7 个一致。两处不一致都有解释：引擎不拿别条配方的副产物顶需求（`space-warper` 差 2.4%）、`universe-matrix` 路径搜索返回 0 条。数值对不上时以游戏内实测为准。
+- **外部对账做过一轮**（2026-10-31，脚本 `tools/dsp_recon.py`、报告 `dsp-recon.md`）：用 FactorioLab 的 DSP 数据集 + 独立线性规划求解器核对引擎，判据是「每条链路『物品→配方』唯一时，引擎解 = LP 解」，三类案例逐位相等、抽查 9 个目标 7 个一致。两处不一致都有解释：引擎不拿别条配方的副产物顶需求（`space-warper` 差 2.4%）；`universe-matrix` 原先算不出路径，已修（见「多路径计算」里的贪心链兜底）。数值对不上时以游戏内实测为准。
 - **对照工具调研结论（2026-10-19，会话 `session-66c0e167`）**：最稳组合 = FactorioLab（独立 LP、DSP 数据 489 物品 / 496 配方、能自动选路）+ dsp-calc.pro（中文社区对照，每物品配方需手选）+ 0fuz/dsp-calc（单页矩阵法，只能当第三意见，数据不全）；`yuki-216/dsp-calc-opt` 与 dsp-calc 同源，不能算独立数据源。数值不一致时以游戏内实测为准。
 - **DSP 配方文件按「每台设备每秒」重生成**（2026-10-31）：`recipes/DSP.yaml` 461 条非采集配方，amount = 每次合成量 × 设备速度 ÷ 周期秒。旧版把「每次合成数量」当成了每秒量（451 条配方差 3～6 倍），已作废。仍存疑：`df-crystal-explosive-unit` / `antimatter-fuel-rod` / `deuteron-fuel-rod` 的批量是否符合游戏，需游戏内实测；`energy-exchanger` 的蓄电/放电两条配方互相引用，做线性规划时要排除。
 
@@ -301,3 +302,4 @@ markers = [
 - 修复 `_combine_paths` 零路径缺陷（配方的输入含基础原料时整条组合被吞），并补回归测试；新增 `recipes/DSP.yaml` 作为外部对账基准（2026-10-26）
 - 合成树改为「需求传播」构建（对照 AE2-VM 的 `applyAggregation`）：每个物品一个节点、设备数按累积需求算，路径枚举退居主路径选择，DSP 重型配方从 3.9 秒降到 0.09 秒（2026-10-26）
 - 物料平衡改为按「配方块」记账：多输出配方的次要产物进剩余副产物、两个产物都要用时机器只算一套，补 `tests/test_multi_output_recipes.py`；`recipes/DSP.yaml` 按「每台设备每秒」重生成，新增外部对账脚本 `tools/dsp_recon.py` 与报告 `dsp-recon.md`（2026-10-31）
+- 路径组合被 `max_path_length` 剪空时退回贪心链：DSP 的 `universe-matrix` 从「算不出来」变成 49 个节点、703 台设备，补 `tests/test_deep_chain_fallback.py`（2026-10-31）
