@@ -282,7 +282,7 @@ markers = [
 - **采集类空输入配方默认不展开**：采矿机/抽水机这类配方（输入为空）默认视为原料边界，想看采集设备把 `auto_expand_source_recipes` 置为 True。
 - **外部对账做过一轮**（2026-10-31，脚本 `tools/dsp_recon.py`、报告 `dsp-recon.md`）：用 FactorioLab 的 DSP 数据集 + 独立线性规划求解器核对引擎，判据是「每条链路『物品→配方』唯一时，引擎解 = LP 解」，三类案例逐位相等、抽查 9 个目标 7 个一致。两处不一致都有解释：引擎不拿别条配方的副产物顶需求（`space-warper` 差 2.4%）；`universe-matrix` 原先算不出，路径枚举退役后已能算。数值对不上时以游戏内实测为准。
 - **对照工具调研结论（2026-10-19，会话 `session-66c0e167`）**：最稳组合 = FactorioLab（独立 LP、DSP 数据 489 物品 / 496 配方、能自动选路）+ dsp-calc.pro（中文社区对照，每物品配方需手选）+ 0fuz/dsp-calc（单页矩阵法，只能当第三意见，数据不全）；`yuki-216/dsp-calc-opt` 与 dsp-calc 同源，不能算独立数据源。数值不一致时以游戏内实测为准。
-- **DSP 配方文件按「每台设备每秒」重生成**（2026-10-31）：`recipes/DSP.yaml` 461 条非采集配方，amount = 每次合成量 × 设备速度 ÷ 周期秒。旧版把「每次合成数量」当成了每秒量（451 条配方差 3～6 倍），已作废。仍存疑：`df-crystal-explosive-unit` / `antimatter-fuel-rod` / `deuteron-fuel-rod` 的批量是否符合游戏，需游戏内实测；`energy-exchanger` 的蓄电/放电两条配方互相引用，做线性规划时要排除。
+- **DSP 配方文件按「每台设备每秒」重生成**（2026-10-31）：`recipes/DSP.yaml` 461 条非采集配方，amount = 每次合成量 × 设备速度 ÷ 周期秒。旧版把「每次合成数量」当成了每秒量（451 条配方差 3～6 倍），已作废。`df-crystal-explosive-unit` / `antimatter-fuel-rod` / `deuteron-fuel-rod` 三条配方的批量与周期已于 2026-11-03 用游戏数据导出（tick 计时 + 数字 ID）+ 中英 Wiki 交叉确认，见 `dsp-recon.md` §五；仍未实机实测。`energy-exchanger` 的蓄电/放电两条配方互相引用，做线性规划时要排除。
 
 ## 项目历史
 
